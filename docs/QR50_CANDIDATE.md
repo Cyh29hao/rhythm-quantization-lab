@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-10 (Asia/Shanghai)  
 **Lane:** half-hour / exact-arithmetic hardware optimization  
-**Status:** candidate generated; core GHDL regression passed in CI; seeded RTL/oracle run in progress. Diamond mapping, timing, JEDEC and board acceptance are not established.
+**Status:** exact arithmetic model, core GHDL regression and 70/70 seeded RTL/oracle recordings passed in CI. Diamond mapping, timing, JEDEC and board acceptance are not established.
 
 ## 1. Objective
 
@@ -91,7 +91,25 @@ The CI run [48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/act
 - QR50 RTL and regenerated microcode generation: PASS;
 - core GHDL testbench on generated QR50 RTL: PASS.
 
-The 70 seeded GHDL/floating-oracle recordings were still running when this note was written. Their result must be checked before describing the candidate as seeded-regression-passed. The exact generated RTL artifact and its SHA-256 should be retained from the workflow artifact after successful completion.
+Completed CI results for run [48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805):
+
+- 1,000,000/1,000,000 quotient-identity checks passed.
+- QR50 bit-serial arithmetic model: 1,000,000/1,000,000 results exactly equal to S*S//n.
+- Q16 reference vs floating oracle: 1,000/1,000 matched K; maximum output difference among equal-K cases was 1 ms.
+- Generator output: 975 microcode words and 735/768 scratch words.
+- Core GHDL testbench passed, including independent Hold/Rest behavior, synthetic melodies, per-event output, fallback, limits, cancellation and restart.
+- 70/70 seeded GHDL/floating-oracle recordings matched timing and fit decisions.
+- Across those 70 recordings, maximum observed latency was 6,209,238 clocks (about 0.5174 s at 12 MHz); average was 1,278,644 clocks (about 0.1066 s). These are simulation observations, not a Diamond timing result.
+
+Exact generated-source hashes:
+
+- QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2
+- QR50 assembler SHA-256: d75fc43bfc0435f24ff922e8d30e7b4c365529d50fc11d671866ade1f7f9d3ac
+- Banked parent RTL SHA-256: 562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7
+
+The exact tested source is available as Actions artifact [sw3-qr50-exact-tested-rtl](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288), artifact ID 16312227288. The artifact ZIP SHA-256 is f5b647729974f0e01543da05f627db30849aa9e7b64b7aec0ba9bf4c30de8796; it expires 2027-01-08 unless regenerated.
+
+For the local hardware gate, use [verify_qr50_on_windows.ps1](../tools/verify_qr50_on_windows.ps1) and [the Windows/Diamond handoff](../tools/QR50_WINDOWS_HANDOFF.md). The script preserves a pre-QR50 RTL backup and never programs the board.
 
 ## 6. Open hardware gates
 
