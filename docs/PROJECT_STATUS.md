@@ -128,3 +128,14 @@ See [BOARD_READY_2026-12-09.md](BOARD_READY_2026-12-09.md) for the exact deploym
 GitHub Actions run [48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177) passed the new candidate's core `tb_rhythm_fit.vhd` regression, including directed cases, capacity/boundary checks, cancellation and restart. The Q16/float reference and instruction-level VM steps also passed in that run.
 
 The 70 seeded RTL/oracle comparison is still in progress. The full six-bench Windows integration suite, Diamond mapping/P&R, actual LUT4/EBR report, timing closure, JEDEC export and board programming/listening remain pending.
+
+
+## Banked EBR candidate — 2026-12-09
+
+A reproducible structural RTL generator and CI workflow have been added:
+- hardware/candidates/v2/make_ebr_banked_candidate.py
+- .github/workflows/sw3-nobp-banked-validate.yml
+
+The transformation keeps the exact NOBP Q16 microcode and datapath. It explicitly banks the 981 x 18-bit program ROM into two synchronous EBR-attributed banks and the 768-word scratch store into three 256 x 16 block-RAM banks. The intended purpose is to trade one scratch EBR for a second dedicated program-ROM EBR, reducing ROM decode logic while keeping the planned total at 10 EBR. This is a resource hypothesis pending a Diamond report, not a synthesis claim.
+
+The banked RTL has passed the core GHDL testbench in Actions run 48340151526; its 70 seeded RTL/oracle comparisons are still running. The Windows full regression and Diamond build remain necessary before a board package can be approved.
