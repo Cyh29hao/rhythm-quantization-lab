@@ -121,3 +121,10 @@ This is a common-grid SSE quantizer: 41 grid candidates from 100 to 500 ms at 10
 The above makes this the current deployable/board-ready result. It is **not** the independent Hold/Rest log-domain DP research algorithm. The compact-serial DP candidate remains blocked by a Diamond map failure and has no JEDEC; it must not be programmed.
 
 See [BOARD_READY_2026-12-09.md](BOARD_READY_2026-12-09.md) for the exact deployment and listening procedure. The prior flash log is historical evidence and does not imply that the user's current board has already been programmed in this session.
+
+
+## GHDL core result — 2026-12-09
+
+GitHub Actions run [48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177) passed the new candidate's core `tb_rhythm_fit.vhd` regression, including directed cases, capacity/boundary checks, cancellation and restart. The Q16/float reference and instruction-level VM steps also passed in that run.
+
+The 70 seeded RTL/oracle comparison is still in progress. The full six-bench Windows integration suite, Diamond mapping/P&R, actual LUT4/EBR report, timing closure, JEDEC export and board programming/listening remain pending.
