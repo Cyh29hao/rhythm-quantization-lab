@@ -131,3 +131,10 @@ Planned EBR budget: scratch 3 + program ROM 2 + lookup 1 + timing RAM 2 + take-m
 Software evidence: Q16 reference vs floating oracle 1,000/1,000 seeded recordings matched K with output delta at most 1 ms; generated VHDL case ROM matches all 981 assembler instructions; instruction-level VM passed 16 directed vectors, one equal-SSE tie, two 64-note/30-second boundary recordings, short captures and 120 random recordings with zero Hold/Rest mismatches. Total 61,098,564 VM instructions, maximum 1,206,509 for one recording.
 
 The VM is not GHDL. The new candidate has not yet passed GHDL, Diamond mapping/P&R, timing, JEDEC export or physical-board listening. The known-good eight-LED baseline remains untouched.
+
+
+## 2026-12-09 — First GHDL result for the new candidate
+
+GitHub Actions run [48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177) successfully installed GHDL, materialized the candidate source artifacts, passed the Q16/float and bytecode VM checks, and passed the core `tb_rhythm_fit.vhd` regression. That core bench includes directed fixtures, limits, cancellation and restart.
+
+At the time of this update, the 70 seeded GHDL/oracle comparison step is still in progress. The full six-bench Windows integration regression, Diamond mapping/P&R, timing, JEDEC and physical-board listening have not yet been completed. The core GHDL pass must not be described as a Diamond or board pass.
