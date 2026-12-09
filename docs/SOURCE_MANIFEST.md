@@ -48,6 +48,7 @@ An incomplete archive object was detected and removed on 2026-12-09. The reposit
 | Path | SHA-256 | State |
 |---|---|---|
 | `research/width_reduction_experiment.py` | `39ee6085505cacaacf4a2c170af07f901fab888f768bcf3c97d858bdfc6380f6` | Committed to `main`; verifies the exact quotient/remainder identity and 10,000 complete-stream equivalence cases. |
+| `research/q_precision_sweep.py` | SHA-256 `0da58b59eaefcbf4609bff4bf89f7b84ae8e10d58ce3482bf799f6b73ad37992` | Reproduces the Q14/Q15/Q16 fixed-seed comparison using the compressed NOBP reference and floating oracle. |
 | `research/max_gap_candidate_audit.py` | `22ad56b7a0d68f5bdb950fa1309843520a9f2a6e78bd7c47e627a9709e1c4401` | Q16 audit of conservative-gap candidate generation, exact DP-SSE equality, and tie behavior. |
 
 
