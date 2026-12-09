@@ -1,0 +1,23 @@
+name: Q-format precision sensitivity
+
+on:
+  push:
+    paths:
+      - ".github/workflows/q-precision-sweep.yml"
+      - "research/q_precision_sweep.py"
+      - "hardware/candidates/fixed_point_reference.py.xz"
+      - "research/sw3_nonuniform_oracle.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  precision:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run the fixed-seed Q-format sweep
+        run: python3 research/q_precision_sweep.py --trials 5000
