@@ -98,3 +98,23 @@ Evidence:
 Lower-precision Q12/Q14/Q15 variants were also tested and rejected as drop-in replacements because they introduced mismatches. The exact identity is therefore the preferred hardware optimization candidate.
 
 **Boundary:** this is a mathematical/software result only. No RTL has yet been changed, and no Diamond mapping or board result has been obtained for the optimized architecture. See [the hardware-width investigation](research/hardware-resource-investigation.md).
+
+
+## 2026-12-09 — Conservative-gap candidate path audited
+
+The raw-largest-gap shortcut is not an exact replacement for the DP partition. A five-sample K=2 counterexample has a raw-gap candidate SSE of 0.282459 versus the DP minimum 0.238922 (18.22% higher). More importantly, raw-gap ordering can select the wrong cuts even when the exact DP partition passes the existing natural-gap test.
+
+A guarded candidate path was audited:
+- rank adjacent gaps by the conservative Q16 lower bound returned by `gap_bounds`, not by raw log-gap size;
+- compute the candidate partition SSE with the same integer interval-cost function as DP;
+- accept only when candidate SSE is exactly equal to the global DP minimum and the candidate passes the existing natural-gap test.
+
+The proof is based on the existing conservative natural-gap condition: every accepted boundary lower bound is at least twice every within-cluster upper bound and its own uncertainty bound. Therefore all K-1 accepted boundaries are exactly the K-1 largest conservative lower-bound gaps. Exact SSE equality then certifies that this candidate is globally optimal under the Q16 objective.
+
+Reproducible evidence in `research/max_gap_candidate_audit.py`:
+- 12,430 exhaustive small-grid (values, K) cases matched exhaustive enumeration of all DP-optimal partitions for the existential natural-gap criterion;
+- 1,449 candidate partitions were accepted; 16 cases recovered a natural-gap-passing optimum that the current deterministic DP backpointer tie-break did not select;
+- 2,000 seeded random streams (N=3..64) produced no false negatives against an accepted deterministic DP path and no accepted non-optimal candidate;
+- raw-gap candidates exceeded the DP minimum in 1,085/2,000 random cases.
+
+Important boundary: this does not reduce the DP arithmetic recurrence or its O(KN^2) transition count. It may remove the need to store/backtrack the DP split table, but the resource saving is unmeasured. The tie case also exposes a specification choice: should acceptance mean that *some* globally optimal partition passes the natural-gap test, or should the current deterministic DP tie-break be preserved? No oracle or RTL behavior was changed in this audit.
