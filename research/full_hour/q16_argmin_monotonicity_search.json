@@ -1,0 +1,35 @@
+{
+  "checked_trials": 50000,
+  "counterexample": null,
+  "dp_rows_checked": 392104,
+  "duration_range_ms": [
+    1,
+    30000
+  ],
+  "experiment": "Empirical DP row-argmin monotonicity search under exact Q16 interval cost",
+  "family_counts": [
+    9938,
+    9918,
+    10096,
+    10009,
+    10039
+  ],
+  "input_families": {
+    "0": "sorted uniform integer durations",
+    "1": "tight uniform jitter around one random base",
+    "2": "mixture of 2-5 random centers with +/-20ms jitter",
+    "3": "log-uniform durations rounded to integer ms",
+    "4": "discrete mixtures of 2-6 sampled integer centers"
+  },
+  "interpretation": "Empirical evidence only. No counterexample does not prove monotone DP argmins and does not justify exact divide-and-conquer optimization. The separately recorded Q16 Monge-minor violation still prevents use of the standard Monge theorem as an exactness certificate.",
+  "log_lut_segments": 256,
+  "max_clusters": 8,
+  "n_range": [
+    6,
+    24
+  ],
+  "q_format": "Q16",
+  "requested_trials": 50000,
+  "result": "no_counterexample_in_random_search",
+  "seed": 20261210
+}
