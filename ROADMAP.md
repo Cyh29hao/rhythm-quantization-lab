@@ -33,6 +33,9 @@ Important: GHDL is unavailable in the current maintenance execution environment.
 
 **Status: blocked by missing successful synthesis**
 
+- [x] Audit the maximum-gap candidate shortcut: raw gaps are unsafe; conservative lower-bound gaps plus exact DP-SSE equality passed the software audit.
+- [ ] Decide whether natural-gap acceptance is existential across equal-SSE optima or preserves the current deterministic DP tie-break.
+- [ ] Prototype the backpointer-free candidate path in a separate RTL snapshot; preserve Q16 and all existing interfaces.
 - [ ] Prototype the exact quotient/remainder rewrite from [the width investigation](research/hardware-resource-investigation.md) in a separate RTL snapshot; preserve Q16 and all existing interfaces.
 - [ ] Re-run Diamond synthesis on the exact compact serial RTL snapshot and the width-reduced experiment.
 - [ ] Obtain an actual mapped resource report (LUT4, registers, EBR, distributed RAM if reported).
