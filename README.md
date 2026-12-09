@@ -43,6 +43,6 @@ A new non-uniform Q16 candidate has now been generated. It keeps the exact DP mi
 - Planned EBR budget: 3 scratch + 2 program ROM + 1 lookup + 2 timing + 2 take-memory = 10 EBR.
 - Q16/float reference: 1,000 seeded cases, exact K agreement, maximum output delta 1 ms.
 - Instruction-level VM: directed, equal-SSE tie, 64-note/30-second, short-capture and 120 random cases passed with zero Hold/Rest mismatches.
-- GitHub Actions core GHDL testbench: passed, including directed cases, limits, cancel and restart. [Run 48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177) is still running its 70 seeded RTL/oracle comparison at the time of this update.
+- Banked-EBR candidate core GHDL and 70/70 seeded RTL/oracle recordings passed. [Run 48340151526](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48340151526). The exact tested RTL SHA-256 is 562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7. Diamond mapping and board acceptance remain pending.
 
 **Not yet accepted for hardware:** the new candidate still needs the full six-bench Windows GHDL integration run, successful Diamond mapping/P&R with LUT4 <= 4,320 and EBR <= 10, zero timing errors, a fresh JEDEC, and physical-board programming/listening. Until then, the eight-LED baseline remains the only board-verified image.
