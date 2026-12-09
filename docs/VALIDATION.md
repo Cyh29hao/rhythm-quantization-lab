@@ -1,5 +1,7 @@
 # Validation record
 
+Maintenance rerun on 2026-12-09: the extracted floating-point oracle and fixed-point reference were executed again and reproduced the outputs below. GHDL is not installed in this maintenance environment, so the RTL regression has not been freshly rerun here; the GHDL claims below refer to captured logs from the handoff package.
+
 This page summarizes the evidence included in the 2026-12-09 compact-serial handoff archive. The logs themselves should be retained alongside the source snapshot when the hardware directory is populated.
 
 ## 1. Floating-point oracle
