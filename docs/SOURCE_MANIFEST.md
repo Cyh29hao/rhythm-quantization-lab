@@ -1,6 +1,6 @@
 # Source and artifact manifest
 
-Last inspected: 2026-12-09
+Last inspected: 2026-12-10
 
 ## Original handoff files
 
@@ -68,3 +68,15 @@ An incomplete archive object was detected and removed on 2026-12-09. The reposit
 | `hardware/candidates/tb_rhythm_fit.vhd.xz` | `b4be4b0038f23527ea3a0643cd7279481c9dace63e4dc9f0a85ec30bbcc4763e` | `22514b56d8eacd6a3e0d934360f912cd30660e62d4c7e5d5097f30f9d2454fc7` | Core RTL testbench including cancellation/restart. |
 
 | `hardware/candidates/v2/make_ebr_banked_candidate.py` | GitHub main; generated RTL SHA-256 `562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7` | Reproducible structural transformation: two synchronous EBR ROM banks and three 256x16 scratch RAM banks. Validated by GHDL workflow run 48340151526 (70/70 random recordings). |
+
+
+## QR50 exact-arithmetic candidate
+
+| Artifact | Git blob SHA-1 | Purpose / status |
+|---|---|---|
+| `hardware/candidates/v3/make_qr50_candidate.py` | `86349c4fc6845360c9ba9891c9803c8c445c71f4` | Generates the exact Q16 quotient/remainder variance-operation candidate from the preserved NOBP source and banked-EBR transform. |
+| `research/test_qr50_arithmetic.py` | `199f1d6d8925907cb1f52e3b0d5015cf2e2f7dae` | One-million-case seeded integer model check of the 50-bit QR50 arithmetic sequence. |
+| `.github/workflows/sw3-qr50-validate.yml` | `f4d0f3cb3602cc825f7a6af88a65360bb687b06f` | Reconstructs the candidate, runs GHDL and seeded RTL/oracle tests, then packages the exact tested RTL. |
+| `docs/QR50_CANDIDATE.md` | `9eb4e9732339880baf6e742ac79f31ab5d061233` | Records the identity, width proof, implementation outline and open acceptance gates. |
+
+These are Git blob SHA-1 object identifiers, not file SHA-256 checksums. The generated RTL SHA-256 must be recorded from the CI artifact after the workflow finishes successfully.
