@@ -1,0 +1,63 @@
+# Project status — 2026-12-09
+
+## Executive state
+
+| Layer | Current state | What the evidence does and does not establish |
+|---|---|---|
+| Mathematical formulation | Candidate selected | Log-domain 1-D DP + elbow score + conservative natural-gap criterion. |
+| Floating-point oracle | Available | Reproduces the named deterministic examples and rejection cases. |
+| Fixed-point reference | Validated against float oracle | 1,000 seeded cases matched K; representative values were within 1 ms. This is a software numerical comparison, not an RTL synthesis result. |
+| Compact serial RTL | Implemented in the handoff snapshot | RTL source and testbenches are present in the 2026-12-09 handoff archive. |
+| GHDL regression | Recorded pass | Six benches pass in the latest captured run; separate oracle and boundary checks also pass. The regression script uses an isolated copy and adapts obsolete SW3 expectations there. |
+| Diamond mapping / P&R | **Not passed / incomplete** | No successful mapping, timing closure, or JEDEC export for the compact serial candidate is recorded. |
+| On-board acceptance | Not done for the new candidate | The old eight-LED baseline is the last verified programmed build. |
+ 
+## Latest source snapshot
+
+The latest handoff archive is named:
+
+`实验五_电子琴_SW3紧凑串行版_GPT交接.zip`
+
+It was supplied in the conversation on 2026-12-09. Its top-level handoff note says:
+- the RTL uses a compact serial architecture with shared arithmetic and on-chip program ROM to execute exact 1-D DP;
+- the greedy-split alternative has not been merged;
+- the compact serial RTL and testbench are the intended current experimental source;
+- the research report, Python oracle, implementation scripts, and captured logs are included;
+- the default project build has not produced a successful JEDEC for this candidate.
+
+The archive's embedded `SOURCE_SHA256.txt` identifies:
+- `rtl/rhythm_fit.vhd`: `d7e0da005b0519caf47dfe38f3fea603d98335aa6fbd68b8eb78455d381c7c5f`
+- `sim/tb_rhythm_fit.vhd`: `22514b56d8eacd6a3e0d934360f912cd30660e62d4c7e5d5097f30f9d2454fc7`
+- `build/lab5.ldf`: `2baa6b0597c18f94579f7d78e2cc0dc1bb6fc7e803837e6c9d16bda9771abb2a`
+- ROM-case comparison RTL: `6e1d1fe51cec9beb7b9d427b834c52b58b337fcb5a7f03ee6fc7364712b620ab`
+- preserved baseline archive: `6e1d1fe51cec9beb7b9d427b834c52b58b337fcb5a7f03ee6fc7364712b620ab`
+
+## FPGA resource reality
+
+The handoff note records two earlier implementation attempts at approximately 6,254 and 6,022 LUT4, exceeding the device's 4,320 LUT4 capacity. The compact serial version and a ROM-case experiment have incomplete synthesis logs only. The captured Diamond log ends with:
+
+`ERROR - map: Design doesn't fit into device specified`
+
+This is a failed mapping result, not a successful build. There is no evidence yet for compact-serial LUT4/FF/EBR usage after successful mapping, 12 MHz setup/hold closure, or a new JEDEC.
+
+## Known-good rollback point
+
+The preserved archive is:
+
+`baseline/lab5_sw3_8led_verified.zip`
+
+Its SHA-256 is:
+
+`6e1d1fe51cec9beb7b9d427b834c52b58b337fcb5a7f03ee6fc7364712b620ab`
+
+It matches the separately supplied `实验五_电子琴_SW3八灯版_最终候选.zip` byte-for-byte. This is the last version recorded as programmed and Verify-passed on the LCMXO2-4000HC. It uses the earlier common-grid SW3 method, not the non-uniform DP method.
+
+## Next engineering milestone
+
+Do not start another algorithm redesign until the current source is independently re-run and the resource bottleneck is understood. The next decision should be based on:
+1. exact RTL and generated ROM contents;
+2. GHDL regression on the unmodified source tree;
+3. synthesis-only resource report for the compact serial version;
+4. whether the target can fit the design before spending effort on place-and-route.
+
+If the exact DP architecture cannot fit, evaluate a mathematically explicit approximation or a more efficient DP implementation as a new branch. Do not silently substitute a greedy method while continuing to claim exact DP.
