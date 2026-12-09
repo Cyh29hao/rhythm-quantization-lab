@@ -67,3 +67,12 @@ Do not start another algorithm redesign until the current source is independentl
 4. whether the target can fit the design before spending effort on place-and-route.
 
 If the exact DP architecture cannot fit, evaluate a mathematically explicit approximation or a more efficient DP implementation as a new branch. Do not silently substitute a greedy method while continuing to claim exact DP.
+
+
+## Exact arithmetic-width investigation — 2026-12-09
+
+A mathematically exact replacement for the wide DP intermediate \\(S^2\\) has been found. The expression \\(\\lfloor S^2/n\\rfloor\\) can be computed as \\(q(S+r)+\\lfloor r^2/n\\rfloor\\), where \\(S=qn+r\\). The Q16 fixed-point algorithm is unchanged.
+
+The new reference experiment passed 1,000,000 identity checks and 10,000 full-stream exact comparisons against the original Q16 implementation. Conservative bounds indicate a 46-bit large product and a 49-bit elbow-score path, compared with the original 52-bit square intermediate.
+
+This is a promising RTL optimization candidate, **not yet an RTL change or a successful synthesis result**. See [research/hardware-resource-investigation.md](hardware-resource-investigation.md) and [research/width_reduction_experiment.py](../research/width_reduction_experiment.py).
