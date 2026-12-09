@@ -23,7 +23,7 @@ Run:
 
     python3 research/full_hour/q16_monge_audit.py
 
-The script mirrors the repository's Q16 log2 path (Q16, 256-segment LUT interpolation) and computes interval costs from prefix sums. It emits q16_monge_audit.json.
+The script mirrors the repository's Q16 log2 path (Q16, 256-segment LUT interpolation) and computes interval costs from prefix sums. It prints a JSON payload; q16_monge_audit.json is the captured output from that exact deterministic run.
 
 Sorted input durations (ms):
 
