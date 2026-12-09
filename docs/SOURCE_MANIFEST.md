@@ -87,3 +87,17 @@ These are Git blob SHA-1 object identifiers, not file SHA-256 checksums. The gen
 | Generated QR50 RTL | SHA-256 `25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2` | Exact tested RTL from Actions run 48355934805; 975 microcode words, 735/768 scratch words; core GHDL and 70/70 seeded oracle tests passed. |
 | Generated QR50 assembler | SHA-256 `d75fc43bfc0435f24ff922e8d30e7b4c365529d50fc11d671866ade1f7f9d3ac` | Exact assembler used to produce the 975-word QR50 ROM. |
 | QR50 Actions artifact | Artifact ID `16312227288`; ZIP SHA-256 `f5b647729974f0e01543da05f627db30849aa9e7b64b7aec0ba9bf4c30de8796` | Run 48355934805; artifact name `sw3-qr50-exact-tested-rtl`; expires 2027-01-08. |
+
+
+## Reconstructed Lab 5 project snapshot — 2026-12-10
+
+| Artifact | SHA-256 | State |
+|---|---|---|
+| `hardware/project/sw3-nobp-project.tar.xz` | `e8d910bcd696dd14bc96613a4cb4d3798766901b19c5f5b014308316a997e6e2` | Preserved on `main` as eight ordered Base64 parts plus reconstruction instructions in `hardware/project/README.md`. Reconstructed locally before commit; 23,908 bytes. |
+| `hardware/project/README.md` | Git blob `c5fc28f6c9fb8f58f73b53109d1aabaf30614b4b` | Reconstruction instructions and exact inclusion/exclusion boundary. |
+
+The archive contains the seven board-level support RTL modules, five system-level GHDL benches, the original Windows simulation runner, Diamond `.ldf` and strategy, and the MachXO2 pin constraints. It intentionally omits `rtl/rhythm_fit.vhd` and `sim/tb_rhythm_fit.vhd`: their canonical base snapshots remain independently compressed under `hardware/candidates/`, and the QR50 generator creates the current candidate. This keeps the exact generated fitter reproducible rather than silently pinning a stale copy.
+
+The eight Base64 part files were each committed as Git blobs and are ordered lexicographically. Their concatenated length is 31,880 Base64 characters. The archive SHA-256 above was verified against the local reconstruction before upload. A fresh CI job must repeat the reconstruction, checksum, and extraction checks before using it.
+
+Latest generated QR50 RTL: SHA-256 `25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2`; assembler SHA-256 `d75fc43bfc0435f24ff922e8d30e7b4c365529d50fc11d671866ade1f7f9d3ac`. Exact tested artifact: Actions run `48355934805`, artifact ID `16312227288`. Core GHDL and 70/70 seeded RTL/oracle checks passed; this is not Diamond or board evidence.

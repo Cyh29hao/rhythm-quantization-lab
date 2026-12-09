@@ -158,3 +158,10 @@ Exact tested QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985
 The exact source artifact is [sw3-qr50-exact-tested-rtl, run 48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). The local Windows/Diamond procedure is documented in [QR50_WINDOWS_HANDOFF.md](../tools/QR50_WINDOWS_HANDOFF.md).
 
 **Still not established:** Diamond mapping, LUT4/EBR usage, place-and-route, 12 MHz timing, JEDEC export, or physical-board listening. The eight-LED/common-grid image remains the only board-verified version.
+
+
+## Reconstructed project source preservation — 2026-12-10
+
+The board-level Lab 5 project inputs are now preserved on `main` under `hardware/project/`. The compressed archive is stored as eight ordered Base64 parts with reconstruction and SHA-256 instructions. Its 23,908-byte reconstruction matches SHA-256 `e8d910bcd696dd14bc96613a4cb4d3798766901b19c5f5b014308316a997e6e2`. The archive contains the support RTL, five system-level benches, project/strategy, and pin constraints. The current fitter and core bench are deliberately materialized from their independently hashed candidate sources and regenerated through the QR50 pipeline.
+
+This closes the source-preservation milestone only. The full six-bench integration regression, a fresh Diamond synthesis/map/PAR run, actual LUT4/EBR report, 12 MHz timing closure, JEDEC export, and physical-board listening remain unproven for QR50. The eight-LED/common-grid baseline remains the last board-verified image.

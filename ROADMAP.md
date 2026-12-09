@@ -11,7 +11,7 @@ The order is intentionally conservative. The next goal is to make the current im
 - [x] Preserve the compact serial handoff archive in the current conversation working environment.
 - [x] Extract the source tree and inspect the handoff note, source manifest, RTL, testbenches, scripts, and evidence filenames.
 - [x] Verify the manifest hashes for the key RTL/testbench/project files against the extracted source.
-- [ ] Commit the exact source snapshot to GitHub in a form that can be reconstructed without this chat.
+- [x] Commit a reconstructible project source snapshot to GitHub under `hardware/project/`; the current fitter and core bench are materialized from the canonical compressed candidate sources and QR50 generator.
 - [ ] Commit raw GHDL, fixed-point, and Diamond evidence logs, retaining failed/timeout logs with clear labels.
 - [ ] Preserve the old eight-LED baseline separately and identify it as the last known-good board build.
 
