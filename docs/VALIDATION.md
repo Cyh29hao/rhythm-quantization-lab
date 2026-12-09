@@ -119,11 +119,15 @@ Completed software checks:
 
 The planned EBR allocation is 10 total: 3 scratch, 2 program ROM, 1 lookup, 2 timing RAM, 2 take-memory RAM. This is arithmetic capacity planning, not a Diamond report.
 
-Not yet run on this new candidate:
-- GHDL six-bench regression, including cancel/restart;
-- seeded RTL/oracle comparison;
+Results on this new candidate:
+- Core GHDL `tb_rhythm_fit.vhd` regression passed on GitHub Actions, including directed cases, capacity/boundary checks, cancel/restart;
+- 70 seeded GHDL/oracle recordings are still in progress;
+- The full six-bench Windows integration regression has not yet run;
 - Diamond mapping and P&R, actual LUT4/FF/EBR use, timing closure;
 - fresh JEDEC export;
 - physical-board programming, Verify and listening.
 
 Do not transfer historical GHDL passes or the old eight-LED JEDEC to this candidate.
+
+
+Run: [GitHub Actions 48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177). The core GHDL pass is not a Diamond synthesis or physical-board result.
