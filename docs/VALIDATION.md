@@ -131,3 +131,21 @@ Do not transfer historical GHDL passes or the old eight-LED JEDEC to this candid
 
 
 Run: [GitHub Actions 48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177). The core GHDL pass is not a Diamond synthesis or physical-board result.
+
+
+## 9. Q-format precision sensitivity
+
+Run:
+
+```bash
+python3 research/q_precision_sweep.py --trials 5000
+```
+
+Seed 20261210, same random input generator for every configuration:
+- Q14/256: 5 K mismatches; 6 outputs differ by more than 1 ms; maximum delta 189 ms.
+- Q15/256: 5 K mismatches; 6 outputs differ by more than 1 ms; maximum delta 189 ms.
+- Q15/512: 2 K mismatches; 2 outputs differ by more than 1 ms; maximum delta 189 ms.
+- Q16/256: 0 K mismatches; 0 outputs differ by more than 1 ms; maximum delta 1 ms.
+- All named fixtures passed in every configuration.
+
+The experiment is a software comparison against the floating-point oracle. It does not measure RTL area or FPGA resources. The supported engineering decision is to retain Q16 and seek exact width reductions instead of lowering precision.
