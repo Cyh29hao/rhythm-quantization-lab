@@ -1,0 +1,75 @@
+name: SW3 banked-EBR candidate validation
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sw3-nobp-banked-validate.yml"
+      - "hardware/candidates/v2/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  banked-rtl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GHDL and XZ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghdl xz-utils
+          ghdl --version
+
+      - name: Materialize the exact NOBP source and test inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p rtl sim evidence/sw3-nonuniform/research build
+          xz -dc hardware/candidates/rhythm_fit_nobp.vhd.xz > rtl/rhythm_fit.vhd
+          xz -dc hardware/candidates/assemble_fitter_nobp.py.xz > evidence/sw3-nonuniform/assemble_fitter.py
+          xz -dc hardware/candidates/fixed_point_reference.py.xz > evidence/sw3-nonuniform/fixed_point_reference.py
+          xz -dc hardware/candidates/sw3_nonuniform_oracle.py.xz > evidence/sw3-nonuniform/research/sw3_nonuniform_oracle.py
+          xz -dc hardware/candidates/bytecode_vm.py.xz > evidence/sw3-nonuniform/bytecode_vm.py
+          xz -dc hardware/candidates/test_nobp_microcode.py.xz > evidence/sw3-nonuniform/test_nobp_microcode.py
+          xz -dc hardware/candidates/check_rtl.py.xz > evidence/sw3-nonuniform/check_rtl.py
+          xz -dc hardware/candidates/tb_rhythm_fit.vhd.xz > sim/tb_rhythm_fit.vhd
+          sha256sum rtl/rhythm_fit.vhd
+
+      - name: Verify Q16 reference and microcode before structural rewrite
+        run: |
+          python3 evidence/sw3-nonuniform/fixed_point_reference.py
+          python3 evidence/sw3-nonuniform/test_nobp_microcode.py
+
+      - name: Generate the banked EBR architecture
+        run: |
+          python3 hardware/candidates/v2/make_ebr_banked_candidate.py --input rtl/rhythm_fit.vhd --output rtl/rhythm_fit.vhd
+          sha256sum rtl/rhythm_fit.vhd | tee build/banked-rtl.sha256
+          cp rtl/rhythm_fit.vhd build/rhythm_fit_nobp_banked.vhd
+
+      - name: Run core GHDL regression on banked RTL
+        run: |
+          ghdl -a --std=93 rtl/rhythm_fit.vhd sim/tb_rhythm_fit.vhd
+          ghdl -e --std=93 tb_rhythm_fit
+          ghdl -r --std=93 tb_rhythm_fit --assert-level=error
+
+      - name: Run 70 seeded GHDL and floating-oracle recordings on banked RTL
+        run: |
+          python3 evidence/sw3-nonuniform/check_rtl.py --count 70 --show-latency --ghdl ghdl
+
+      - name: Package the exact tested RTL
+        run: |
+          cd build
+          zip banked-ebr-rtl.zip rhythm_fit_nobp_banked.vhd banked-rtl.sha256
+          cd ..
+
+      - name: Upload tested RTL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sw3-nobp-banked-rtl
+          path: build/banked-ebr-rtl.zip
+          if-no-files-found: error
+          retention-days: 30
