@@ -49,3 +49,9 @@ An incomplete archive object was detected and removed on 2026-12-09. The reposit
 |---|---|---|
 | `research/width_reduction_experiment.py` | `39ee6085505cacaacf4a2c170af07f901fab888f768bcf3c97d858bdfc6380f6` | Committed to `main`; verifies the exact quotient/remainder identity and 10,000 complete-stream equivalence cases. |
 | `research/max_gap_candidate_audit.py` | `22ad56b7a0d68f5bdb950fa1309843520a9f2a6e78bd7c47e627a9709e1c4401` | Q16 audit of conservative-gap candidate generation, exact DP-SSE equality, and tie behavior. |
+
+
+| Candidate artifact | SHA-256 / Git object | Status |
+|---|---|---|
+| `hardware/candidates/rhythm_fit_nobp.vhd.xz` | compressed SHA-256 `b20493d90471f5928522399aaedc6898ed527984b8522bc5668ee6aafa45413b`; decompressed VHDL SHA-256 `18e0184cf1f4d7599eea835edb353a7848ccec8ecaba6eaa555e9920a4b6637b`; Git blob `8c173e62669a28df564da1d097b853fbcefa319b` | Backpointer-free candidate VHDL, 981 instruction case ROM, 768-word scratch array. |
+| `hardware/candidates/assemble_fitter_nobp.py.xz` | compressed SHA-256 `2a0f0d5942c2ebea259e35c676018ec3c5f61d8be4fd78973cfb5062dd83591c`; decompressed Python SHA-256 `9e3eb46a41cfa0addd277d2efd4620405eaf0b2307a0714a65ecd332308e7ee0`; Git blob `27af28dac4ac67b0c24d094088c820bec05780fa` | Reproducible assembler for the candidate program and scratch allocation. |
