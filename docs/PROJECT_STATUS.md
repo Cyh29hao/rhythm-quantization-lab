@@ -76,3 +76,14 @@ A mathematically exact replacement for the wide DP intermediate \\(S^2\\) has be
 The new reference experiment passed 1,000,000 identity checks and 10,000 full-stream exact comparisons against the original Q16 implementation. Conservative bounds indicate a 46-bit large product and a 49-bit elbow-score path, compared with the original 52-bit square intermediate.
 
 This is a promising RTL optimization candidate, **not yet an RTL change or a successful synthesis result**. See [hardware-width investigation](../research/hardware-resource-investigation.md) and [research/width_reduction_experiment.py](../research/width_reduction_experiment.py).
+
+
+## Backpointer-free candidate audit — 2026-12-09
+
+A software-level audit now exists for a possible DP storage optimization. Raw maximum-gap partitions are not globally optimal in general. A safer candidate uses the K-1 largest conservative Q16 gap lower bounds, then requires exact equality between candidate SSE and the global DP minimum plus the existing natural-gap test.
+
+The mathematical argument shows that any partition passing the current natural-gap condition must use those K-1 conservative lower-bound gaps as its boundaries. The equality gate certifies global optimality under the same Q16 integer objective. Exhaustive small-grid testing covered 12,430 (values, K) cases and matched enumeration of all optimal partitions for the existential acceptance rule; 2,000 seeded random streams produced no false negatives against accepted DP paths or accepted non-optimal candidates.
+
+A tie-policy issue remains: the current deterministic DP backpointer can select one optimum that fails natural-gap even when another equal-SSE optimum passes. The candidate path uses the latter. This behavior must be decided before changing the reference oracle or RTL.
+
+This path still computes the DP minimum and does not reduce its O(KN^2) arithmetic work. Its possible benefit is eliminating backpointer storage and reconstruction. No RTL was changed, and no GHDL, Diamond, timing, JEDEC, or board result follows from this software audit.
