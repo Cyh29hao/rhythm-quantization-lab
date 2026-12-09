@@ -76,3 +76,18 @@ The `diamond-summary.log` records JEDEC export failure. These are not passing bu
 ## 5. Physical board
 
 The old eight-LED baseline is recorded as programmed and Verify-passed. The compact serial non-uniform candidate has not been recorded as successfully programmed or listened to on the physical board. Final acceptance still requires comparing SW2 raw replay and SW3 processed replay using the same recorded performance.
+
+
+## 6. Exact width-reduction experiment
+
+Command: `python research/width_reduction_experiment.py`
+
+Recorded output:
+- Q16 log maximum error: 0.986638 Q16 units;
+- 1,000,000/1,000,000 quotient-identity checks passed;
+- all 16 named fixtures matched the baseline Q16 K and output arrays exactly;
+- seed 20261210: 10,000/10,000 full streams matched the baseline Q16 K and output arrays exactly;
+- direct \\(S^2\\) intermediate: 52 bits; reduced \\(q(S+r)\\) product: at most 46 bits;
+- conservative elbow-score bound: 49 bits.
+
+This confirms exact software equivalence of the arithmetic rewrite. It does not establish RTL correctness, LUT savings, FPGA fit, timing closure, or board behavior.
