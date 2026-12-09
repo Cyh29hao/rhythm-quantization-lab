@@ -121,7 +121,7 @@ The planned EBR allocation is 10 total: 3 scratch, 2 program ROM, 1 lookup, 2 ti
 
 Results on this new candidate:
 - Core GHDL `tb_rhythm_fit.vhd` regression passed on GitHub Actions, including directed cases, capacity/boundary checks, cancel/restart;
-- 70 seeded GHDL/oracle recordings are still in progress;
+- 70 seeded GHDL/oracle recordings passed on banked RTL (70/70; max observed random latency 6,905,117 clocks);
 - The full six-bench Windows integration regression has not yet run;
 - Diamond mapping and P&R, actual LUT4/FF/EBR use, timing closure;
 - fresh JEDEC export;
@@ -149,3 +149,8 @@ Seed 20261210, same random input generator for every configuration:
 - All named fixtures passed in every configuration.
 
 The experiment is a software comparison against the floating-point oracle. It does not measure RTL area or FPGA resources. The supported engineering decision is to retain Q16 and seek exact width reductions instead of lowering precision.
+
+
+## 10. Banked-EBR candidate GHDL result
+
+Workflow: [48340151526](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48340151526). The banked candidate was generated from the exact compressed source and passed the core VHDL testbench plus 70/70 seeded RTL/oracle recordings. The log confirms all 981 instruction words are preserved and all 70 recordings match the floating oracle's timing and fit decisions. Maximum observed random-recording latency: 6,905,117 clocks (about 0.576 s at 12 MHz). The tested RTL SHA-256 is 562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7. This is GHDL evidence only; no Diamond mapping, timing closure, JEDEC or physical-board claim follows.
