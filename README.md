@@ -16,6 +16,7 @@ The project is deliberately not presented as a finished FPGA feature. Mathematic
 
 **Evidence currently recorded (2026-12-09):**
 - The Python floating-point oracle reproduces the documented examples.
+- A backpointer-free DP candidate path has a software-level mathematical audit; it still needs a tie-semantics decision and RTL/resource validation.
 - A Q16 fixed-point reference was compared against the floating-point oracle on 1,000 seeded random cases: all K decisions matched and representative durations differed by at most 1 ms.
 - The compact serial RTL candidate has a recorded six-testbench GHDL regression pass, plus separate seeded-oracle and long-duration boundary checks.
 - **The compact serial candidate has not completed a successful Diamond mapping / place-and-route / JEDEC export.** Earlier implementations exceeded the target device's LUT4 capacity. Do not treat simulation success as proof of FPGA fit.
@@ -25,7 +26,8 @@ See [Project status](docs/PROJECT_STATUS.md) and [Validation record](docs/VALIDA
 
 ## Repository map
 
-- `research/` — mathematical report, floating-point oracle, and implementation specification.
+- `research/` — mathematical report, floating-point oracle, implementation specification, and hardware optimization audits.
+- `research/max_gap_candidate_audit.py` — reproducible Q16 audit of conservative-gap candidate partitions.
 - `docs/` — project scope, status, validation record, and engineering notes.
 - The exact 2026-12-09 FPGA handoff archive and preserved baseline have been inspected and checksummed, but **the source archive and raw logs are not yet committed in this initial documentation snapshot**. See [Project status](docs/PROJECT_STATUS.md) for hashes and limitations.
 - `evidence/` and `hardware/` are intended locations for the source snapshots and raw evidence when those artifacts are added.
