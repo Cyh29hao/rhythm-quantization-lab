@@ -49,3 +49,16 @@ The VM checks assembler control flow, scratch addressing and output behavior; se
 5. Program the candidate copy, run Erase/Program/Verify, then listen to SW2 raw and SW3 processed replay using the same recording.
 
 The known-good eight-LED build remains the last board-verified version. No new JEDEC or board success is claimed.
+
+
+## Banked EBR structural variant — 2026-12-09
+
+A new isolated generator is committed at hardware/candidates/v2/make_ebr_banked_candidate.py. It transforms the existing NOBP Q16 RTL without changing the 981 microcode words, arithmetic, state transitions, or external interface:
+
+- The 981 x 18-bit synchronous program ROM is split into two explicitly EBR-attributed banks of 512 and 469 words.
+- The 768-word scratch store is split into three 256 x 16 banks, each explicitly marked syn_ramstyle = "block_ram".
+- The output ROM bank select is registered on the same clock edge as both ROM outputs, preserving the original synchronous fetch timing.
+
+The old Diamond MRP listed four 256-deep scratch EBRs and 10 EBRs total. The intended new allocation is 3 scratch + 2 program ROM + 1 lookup + 2 timing + 2 take-memory = 10 EBR. This is a mapping target, not an observed result; only the next Diamond MRP can confirm whether LSE inferred the memories as intended and whether the LUT4 count fell.
+
+The banked candidate's core GHDL regression has passed in [workflow run 48340151526](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48340151526). The 70 seeded RTL/oracle comparisons in that run are still in progress. The full Windows six-bench suite, Diamond mapping/P&R, timing, JEDEC and board acceptance remain pending.
