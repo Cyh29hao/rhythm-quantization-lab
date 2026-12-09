@@ -19,7 +19,7 @@ Deployment and same-take listening instructions: [Board-ready result](docs/BOARD
 
 The research direction is more general: independently cluster positive Hold and Rest durations in the log domain, select K using an elbow score and conservative natural-gap test, preserve zero Rest, and pass data through unchanged when no reliable partition is supported.
 
-The mathematical oracle, fixed-point experiments, and compact-serial RTL work are preserved in the repository. However, the compact-serial DP candidate **has not passed Diamond mapping**; captured logs report that the design does not fit the target device. It has no deployable JEDEC and must not be programmed. The DP research result must not be confused with the common-grid baseline currently suitable for the board.
+The mathematical oracle, fixed-point experiments, and compact-serial RTL work are preserved in the repository. The first compact-serial mapping attempt failed with a 6,022 LUT4 result, above the 4,320 limit. A later banked-EBR/QR50 candidate has passed its current GHDL gates, but **has not yet had a fresh Diamond map**. No deployable JEDEC exists for the non-uniform DP candidate, and it must not be programmed. The DP research result must not be confused with the common-grid baseline currently suitable for the board.
 
 ## Repository map
 
@@ -46,3 +46,25 @@ A new non-uniform Q16 candidate has now been generated. It keeps the exact DP mi
 - Banked-EBR candidate core GHDL and 70/70 seeded RTL/oracle recordings passed. [Run 48340151526](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48340151526). The exact tested RTL SHA-256 is 562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7. Diamond mapping and board acceptance remain pending.
 
 **Not yet accepted for hardware:** the new candidate still needs the full six-bench Windows GHDL integration run, successful Diamond mapping/P&R with LUT4 <= 4,320 and EBR <= 10, zero timing errors, a fresh JEDEC, and physical-board programming/listening. Until then, the eight-LED baseline remains the only board-verified image.
+
+
+## 2026-12-10 update: QR50 exact-arithmetic candidate
+
+The latest hardware experiment changes only how the Q16 interval term floor(S*S/n) is calculated. With S=q*n+r, it uses the exact identity:
+
+[
+leftlfloor S^2/nightfloor=q(S+r)+leftlfloor r^2/nightfloor.
+]
+
+This preserves the Q16 objective bit-for-bit while narrowing the shared datapath to 50 bits, the serial multiplier operand to 20 bits, and the restoring-divider windows to 26 and 12 cycles.
+
+CI run [48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805) passed:
+- 1,000,000 exact identity checks and 1,000,000 bit-serial arithmetic-model checks;
+- Q16 reference comparison: 1,000/1,000 K matches, maximum output delta 1 ms;
+- generated 975 microcode words and 735/768 scratch words;
+- core GHDL testbench;
+- 70/70 seeded GHDL/floating-oracle recordings.
+
+The maximum observed random-recording latency was 6,209,238 clocks (about 0.5174 s at 12 MHz). This is a simulation result, not a Diamond timing report.
+
+Exact tested QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2. Download the exact source from [Actions artifact 16312227288](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). The next gate is the local Windows/Diamond run described in [QR50 Windows handoff](tools/QR50_WINDOWS_HANDOFF.md). Until LUT4/EBR fit, 12 MHz timing, and a fresh JEDEC are verified, this remains an experimental candidate and the eight-LED baseline remains the only board-verified image.
