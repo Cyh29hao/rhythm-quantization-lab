@@ -20,3 +20,8 @@ All named reference fixtures passed for all four configurations. Random mismatch
 **Decision:** retain Q16 / 256 segments for the current FPGA candidate. Q14 and Q15 are not acceptable substitutes under the present K-selection and natural-gap rules. Increasing Q15 to 512 LUT segments reduces, but does not eliminate, the decision mismatches and increases table storage.
 
 This experiment is software-level numerical evidence. It does not establish a hardware resource reduction or a Diamond result.
+
+
+## CI reproduction
+
+The fixed-seed command above was independently executed by GitHub Actions run [48345436322](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48345436322), which completed successfully on 2026-12-09. The log reproduces all four rows in the table, including Q16/256 with zero K mismatches and a maximum 1 ms output difference. This remains a software-only comparison, not a synthesis result.
