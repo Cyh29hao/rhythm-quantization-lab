@@ -16,7 +16,7 @@ The project is deliberately not presented as a finished FPGA feature. Mathematic
 
 **Evidence currently recorded (2026-12-09):**
 - The Python floating-point oracle reproduces the documented examples.
-- A backpointer-free DP candidate path has a software-level mathematical audit; it still needs a tie-semantics decision and RTL/resource validation.
+- The existential equal-SSE tie policy is explicit. A 981-instruction backpointer-free Q16 microcode candidate uses 741/768 scratch words and passes directed/random instruction-level VM checks. New-candidate GHDL, Diamond mapping, JEDEC and board acceptance are still pending.
 - A Q16 fixed-point reference was compared against the floating-point oracle on 1,000 seeded random cases: all K decisions matched and representative durations differed by at most 1 ms.
 - The compact serial RTL candidate has a recorded six-testbench GHDL regression pass, plus separate seeded-oracle and long-duration boundary checks.
 - **The compact serial candidate has not completed a successful Diamond mapping / place-and-route / JEDEC export.** Earlier implementations exceeded the target device's LUT4 capacity. Do not treat simulation success as proof of FPGA fit.
