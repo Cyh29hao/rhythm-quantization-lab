@@ -79,3 +79,12 @@ Only (S_K>0) is eligible. Among candidates that also pass the natural-gap test, 
 **Decision:** Every validation statement must name its source version, tool/log, and test layer. Synthetic durations must never be described as board recordings. Failed/timeout logs remain available and are labelled as failures.
 
 **Reason:** Prevent regression evidence, synthetic examples, and physical acceptance from being conflated.
+
+
+## D-012 — Preserve Q16; use exact quotient/remainder decomposition as the next RTL candidate
+
+**Decision:** Do not lower the fixed-point precision to reduce hardware width. For the DP term \\(\\lfloor S^2/n\\rfloor\\), use the exact identity \\(q(S+r)+\\lfloor r^2/n\\rfloor\\), where \\(S=qn+r\\). This is mathematically identical to the current integer calculation.
+
+**Evidence:** One million identity checks, all named fixtures, and 10,000 complete seeded streams matched the baseline Q16 implementation exactly.
+
+**Status:** Approved as the next implementation candidate, not yet implemented in VHDL. The RTL must still be simulated and synthesized before any claim of resource savings.
