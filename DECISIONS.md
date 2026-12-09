@@ -99,3 +99,16 @@ Only (S_K>0) is eligible. Among candidates that also pass the natural-gap test, 
 **Tie-policy boundary:** The audit found equal-SSE cases where the current deterministic DP backpointer path fails the natural-gap test but another equal-cost partition passes. Before changing the oracle or RTL, explicitly choose between (a) accepting when any global optimum passes (the natural interpretation of the model-selection criterion), or (b) preserving the current deterministic backpointer tie-break. The audit script records this behavior.
 
 **Implementation status:** Software research only. The DP minimum is still computed, so the arithmetic transition count is not reduced. Avoiding the split/backpointer table may save scratch memory, but no RTL change, synthesis, or resource saving is claimed.
+
+
+## D-014 — Use existential acceptance across equal-SSE DP optima
+
+**Decision:** When multiple contiguous partitions have exactly the same global minimum Q16 SSE for a candidate K, accept the candidate if at least one of those globally optimal partitions passes the conservative natural-gap test. Do not preserve the arbitrary first-minimum DP backpointer tie-break as part of the model-selection rule.
+
+**Reason:** The natural-gap criterion is a property of a partition, while the SSE objective can have multiple global minimizers. An implementation-order tie-break should not reject a K when another partition with the same global objective satisfies the stated measurement-separation criterion. The conservative-gap theorem identifies the only possible boundary set for such an accepted partition: the K-1 largest conservative lower-bound gaps. Exact candidate-SSE equality then certifies global optimality.
+
+**Implementation:** The new microcode candidate computes the exact DP minimum, selects those boundaries, recomputes candidate SSE with the same integer arithmetic, and requires exact equality plus the natural-gap test. The updated Q16 and floating-point references use the same existential semantics.
+
+**Compatibility:** This can differ from the previous deterministic reference only in equal-SSE tie cases. The explicit test `[2, 4, 16, 32]`, K=3, is accepted under this policy. The change is intentional and covered by the candidate's software tests.
+
+**Status:** Software-level and instruction-level VM validation passed. GHDL, Diamond, JEDEC and physical-board acceptance remain pending.
