@@ -83,3 +83,7 @@ These are Git blob SHA-1 object identifiers, not file SHA-256 checksums. The gen
 
 | `tools/verify_qr50_on_windows.ps1` | Git blob SHA-1 `9b50c23033b371ae9a9e54bab1cf4b665d0fcdef` | Safe overlay, six-bench GHDL, seeded RTL/oracle and local Diamond acceptance script for a fresh copy of the NOBP candidate project. |
 | `tools/QR50_WINDOWS_HANDOFF.md` | Git blob SHA-1 `a8e0504d5da304abbed201f2c7b4c9d0f975f3fc` | Local Windows/Diamond instructions; no automatic board programming. |
+
+| Generated QR50 RTL | SHA-256 `25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2` | Exact tested RTL from Actions run 48355934805; 975 microcode words, 735/768 scratch words; core GHDL and 70/70 seeded oracle tests passed. |
+| Generated QR50 assembler | SHA-256 `d75fc43bfc0435f24ff922e8d30e7b4c365529d50fc11d671866ade1f7f9d3ac` | Exact assembler used to produce the 975-word QR50 ROM. |
+| QR50 Actions artifact | Artifact ID `16312227288`; ZIP SHA-256 `f5b647729974f0e01543da05f627db30849aa9e7b64b7aec0ba9bf4c30de8796` | Run 48355934805; artifact name `sw3-qr50-exact-tested-rtl`; expires 2027-01-08. |
