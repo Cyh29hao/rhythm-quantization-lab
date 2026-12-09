@@ -112,3 +112,12 @@ Only (S_K>0) is eligible. Among candidates that also pass the natural-gap test, 
 **Compatibility:** This can differ from the previous deterministic reference only in equal-SSE tie cases. The explicit test `[2, 4, 16, 32]`, K=3, is accepted under this policy. The change is intentional and covered by the candidate's software tests.
 
 **Status:** Software-level and instruction-level VM validation passed. GHDL, Diamond, JEDEC and physical-board acceptance remain pending.
+
+
+## D-015 — Retain Q16 precision for the current SW3 model
+
+**Decision:** Keep Q16 / 256 LUT segments. Do not substitute Q14 or Q15 to reduce arithmetic width under the current elbow and natural-gap rules.
+
+**Evidence:** The reproducible 5,000-stream sweep in research/q_precision_sweep.py found 5 K-selection mismatches for Q14/256 and Q15/256, and 2 for Q15/512. The largest output difference was 189 ms. Q16/256 had zero K mismatches and all outputs within 1 ms over the same 5,000 seeded streams. All named fixtures passed across the four tested configurations.
+
+**Scope:** This rejects these tested lower-precision substitutions; it does not prove Q16 is the only possible representation. Exact arithmetic-width reduction that preserves Q16 values remains allowed.
