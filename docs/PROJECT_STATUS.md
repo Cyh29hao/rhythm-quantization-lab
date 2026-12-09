@@ -98,3 +98,26 @@ Generated sizes: 981 x 18-bit program instructions (17,658 bits) and 741 allocat
 Software checks: 1,000/1,000 Q16-vs-float seeded cases matched K with at most 1 ms output difference; the generated case ROM matched all 981 assembler instructions; instruction-level VM passed 16 directed vectors, one equal-SSE tie, two exact 64-note/30-second boundary recordings, short captures and 120 random recordings with zero Hold/Rest mismatches.
 
 The instruction-level VM is not GHDL. New-candidate GHDL regression, Diamond mapping/P&R, LUT4/EBR report, timing, JEDEC and physical-board listening are all **not yet done**. The eight-LED baseline remains the last board-verified build.
+
+
+## Immediate board-ready decision — 2026-12-09
+
+The user wants a physical listening result tonight. The correct engineering action is to use the recovered eight-LED stable baseline, not to continue attempting to fit the experimental compact-serial DP image.
+
+The separately supplied stable archive was byte-verified against the nested rollback archive. Its JEDEC is present and has SHA-256:
+
+367fbc1ce5e75924f7534f09bbcf94b040989ff71dbac3472198238093319050
+
+The stable image's recorded evidence is:
+- six GHDL testbench groups PASS;
+- 62 independent SSE oracle cases PASS;
+- Diamond 3.14 build, place-and-route and JEDEC export completed;
+- 2,270 LUT4, 879 registers, 1,138 SLICE and 4 EBR;
+- 12 MHz constraints with zero setup/hold timing errors; estimated maximum frequency 18.112 MHz;
+- historical Programmer FLASH Erase/Program/Verify log ends with Operation successful.
+
+This is a common-grid SSE quantizer: 41 grid candidates from 100 to 500 ms at 10 ms spacing; score the reconstructed adjacent-onset intervals by total squared error; select the minimum, preferring the coarser grid on ties. Short lifts and zero rests are preserved according to the documented replay rule. Hold and Rest share the same grid.
+
+The above makes this the current deployable/board-ready result. It is **not** the independent Hold/Rest log-domain DP research algorithm. The compact-serial DP candidate remains blocked by a Diamond map failure and has no JEDEC; it must not be programmed.
+
+See [BOARD_READY_2026-12-09.md](BOARD_READY_2026-12-09.md) for the exact deployment and listening procedure. The prior flash log is historical evidence and does not imply that the user's current board has already been programmed in this session.
