@@ -77,4 +77,5 @@ SW3 is complete only when all four layers are separately evidenced:
 3. RTL regression plus successful target-device build and timing;
 4. physical-board acceptance on the same recorded takes.
 
-- [ ] Validate the banked-EBR NOBP candidate: core GHDL is green; finish 70 seeded RTL/oracle cases, then obtain a fresh Diamond MRP and timing report. Only continue to JEDEC if LUT4 <= 4,320, EBR <= 10, and timing closes.
+- [x] Validate banked-EBR candidate functionality: core GHDL and 70/70 seeded RTL/oracle recordings passed.
+- [ ] Obtain a fresh Diamond MRP and timing report for the banked candidate. Only continue to JEDEC if LUT4 <= 4,320, EBR <= 10, and timing closes.
