@@ -32,3 +32,17 @@ The mathematical oracle, fixed-point experiments, and compact-serial RTL work ar
 ## Engineering rule
 
 Keep the known-good image separate from experimental RTL. Distinguish mathematical/software validation, RTL simulation, synthesis/mapping, timing closure, JEDEC export, and physical-board acceptance. Never claim a simulation pass proves the design fits or works on the board.
+
+
+## 2026-12-09 update: backpointer-free candidate
+
+A new non-uniform Q16 candidate has now been generated. It keeps the exact DP minimum-SSE calculation, removes the 4 x 64 backpointer table, uses the K-1 largest conservative gap lower bounds as candidate boundaries, and accepts only when candidate SSE exactly equals the DP minimum and the natural-gap test passes. Equal-SSE partitions use the existential policy recorded in D-014.
+
+- Generated microcode: 981 instructions x 18 bits.
+- Scratch allocation: 741 / 768 words, planned for three EBRs.
+- Planned EBR budget: 3 scratch + 2 program ROM + 1 lookup + 2 timing + 2 take-memory = 10 EBR.
+- Q16/float reference: 1,000 seeded cases, exact K agreement, maximum output delta 1 ms.
+- Instruction-level VM: directed, equal-SSE tie, 64-note/30-second, short-capture and 120 random cases passed with zero Hold/Rest mismatches.
+- GitHub Actions core GHDL testbench: passed, including directed cases, limits, cancel and restart. [Run 48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177) is still running its 70 seeded RTL/oracle comparison at the time of this update.
+
+**Not yet accepted for hardware:** the new candidate still needs the full six-bench Windows GHDL integration run, successful Diamond mapping/P&R with LUT4 <= 4,320 and EBR <= 10, zero timing errors, a fresh JEDEC, and physical-board programming/listening. Until then, the eight-LED baseline remains the only board-verified image.
