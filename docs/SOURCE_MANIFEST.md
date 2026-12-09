@@ -80,3 +80,6 @@ An incomplete archive object was detected and removed on 2026-12-09. The reposit
 | `docs/QR50_CANDIDATE.md` | `9eb4e9732339880baf6e742ac79f31ab5d061233` | Records the identity, width proof, implementation outline and open acceptance gates. |
 
 These are Git blob SHA-1 object identifiers, not file SHA-256 checksums. The generated RTL SHA-256 must be recorded from the CI artifact after the workflow finishes successfully.
+
+| `tools/verify_qr50_on_windows.ps1` | Git blob SHA-1 `9b50c23033b371ae9a9e54bab1cf4b665d0fcdef` | Safe overlay, six-bench GHDL, seeded RTL/oracle and local Diamond acceptance script for a fresh copy of the NOBP candidate project. |
+| `tools/QR50_WINDOWS_HANDOFF.md` | Git blob SHA-1 `a8e0504d5da304abbed201f2c7b4c9d0f975f3fc` | Local Windows/Diamond instructions; no automatic board programming. |
