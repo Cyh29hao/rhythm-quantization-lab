@@ -88,3 +88,14 @@ Only (S_K>0) is eligible. Among candidates that also pass the natural-gap test, 
 **Evidence:** One million identity checks, all named fixtures, and 10,000 complete seeded streams matched the baseline Q16 implementation exactly.
 
 **Status:** Approved as the next implementation candidate, not yet implemented in VHDL. The RTL must still be simulated and synthesized before any claim of resource savings.
+
+
+## D-013 — Raw gaps are unsafe; only a conservative, DP-certified candidate is eligible
+
+**Decision:** Do not replace exact DP with a partition made from the largest raw adjacent log gaps. If a future implementation uses a candidate partition, its K-1 boundaries must be selected by the largest conservative Q16 gap lower bounds. The candidate may be accepted only when its integer SSE exactly equals the global DP minimum computed with the same Q16 interval-cost arithmetic, and it passes the existing conservative natural-gap test.
+
+**Reason:** Raw-gap ordering can disagree with the global DP optimum, including on inputs where the DP optimum passes the natural-gap test. The conservative lower-bound ordering has a useful property: if any DP-optimal partition passes the current natural-gap test, its boundaries must be the K-1 largest conservative lower-bound gaps. Exact SSE equality then certifies that the candidate is globally optimal.
+
+**Tie-policy boundary:** The audit found equal-SSE cases where the current deterministic DP backpointer path fails the natural-gap test but another equal-cost partition passes. Before changing the oracle or RTL, explicitly choose between (a) accepting when any global optimum passes (the natural interpretation of the model-selection criterion), or (b) preserving the current deterministic backpointer tie-break. The audit script records this behavior.
+
+**Implementation status:** Software research only. The DP minimum is still computed, so the arithmetic transition count is not reduced. Avoiding the split/backpointer table may save scratch memory, but no RTL change, synthesis, or resource saving is claimed.
