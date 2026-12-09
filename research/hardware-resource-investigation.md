@@ -138,3 +138,71 @@ Potential costs:
 - the memory layout and all 49/46/26-bit bounds must be reflected consistently in RTL.
 
 No RTL was changed during this investigation. The next engineering step is a separate experimental RTL snapshot, followed by oracle comparison, GHDL regression, and Diamond mapping. Only a successful build can establish whether the width reduction solves enough of the device-fit problem.
+
+
+## 7. Backpointer-free candidate partition: audited conditions
+
+### 7.1 Raw maximum gaps are not an exact substitute
+
+For fixed K, selecting the K-1 largest *raw* adjacent log gaps does not in general produce the globally minimum-SSE partition.
+
+Two reproducible examples are recorded by `research/max_gap_candidate_audit.py`:
+
+- `[100, 110, 150, 200, 250]`, K=2: raw-gap split after 110 has SSE 0.282459, while DP splits after 150 with SSE 0.238922.
+- `[2, 3, 1000, 1300, 1400, 1500, 1600]`, K=3: the raw-gap candidate cuts are (1,2), but the DP optimum is (2,3). The DP partition passes the current natural-gap test; the raw candidate does not. This is a synthetic timing-resolution stress case, not a board recording.
+
+Thus raw-gap ranking alone must not replace exact DP.
+
+### 7.2 Exact candidate theorem using conservative lower bounds
+
+For each adjacent pair, let:
+- (L_i) be the conservative Q16 lower bound on its log gap;
+- (U_i) be the conservative Q16 upper bound;
+- (u_i) be the upper bound on that pair's measurement uncertainty.
+
+The current natural-gap test accepts a partition only if every boundary (b) satisfies:
+
+[
+L_b ge 2maxleft(max_{win W}U_w, u_bight).
+]
+
+For every within-cluster gap (w), this implies (L_b > L_w): the boundary lower bound is at least twice the within upper bound, and the boundary's own uncertainty bound is positive for a valid boundary. Therefore, with K clusters, the K-1 boundaries of any accepted partition are exactly the K-1 largest conservative lower-bound gaps.
+
+This gives a guarded candidate procedure:
+
+1. Rank the adjacent pairs by (L_i), descending, and take the K-1 largest as candidate boundaries.
+2. Compute the candidate's integer Q16 SSE using exactly the same interval-cost function as DP.
+3. Compare it with the global DP minimum (D_K), computed using the same integer objective.
+4. Accept only if candidate SSE equals (D_K) exactly and the candidate passes the existing natural-gap test.
+
+If any globally optimal partition passes natural-gap, its boundary set must be the candidate set above. The exact SSE equality then certifies that the candidate is globally optimal. Conversely, if the candidate does not equal the DP minimum or fails natural-gap, no DP-optimal partition can pass the current test.
+
+This is an equivalence to **existence of a DP-optimal partition that passes natural-gap**. It is not automatically equivalent to an arbitrary deterministic DP backpointer tie-break; see Section 7.3.
+
+### 7.3 Equal-SSE tie behavior must be specified
+
+For `[2, 4, 16, 32]`, K=3, two partitions have the same minimum SSE (0.5):
+- the current deterministic DP backpointer path chooses cuts (1,2), which fails natural-gap;
+- the conservative-gap candidate chooses cuts (2,3), which has the same SSE and passes natural-gap.
+
+The candidate path therefore implements the existential interpretation: accept if at least one global optimum passes. The current reference's strict first-minimum backpointer rule can reject this case. Decide whether to adopt the existential rule before changing the Python oracle or RTL.
+
+### 7.4 Reproducible software evidence
+
+Run:
+
+```bash
+python research/max_gap_candidate_audit.py
+```
+
+The script uses the existing Q16 helpers in `width_reduction_experiment.py` and reports:
+- 12,430 exhaustive small-grid (values, K) cases matched enumeration of all DP-optimal partitions under the existential natural-gap rule;
+- 1,449 candidate acceptances and 16 cases where the candidate recovers a passing equal-SSE optimum not chosen by the deterministic DP path;
+- 2,000 seeded random streams (N=3..64) with no false negatives against accepted deterministic DP paths and no accepted non-optimal candidates;
+- raw-gap candidates above the DP minimum in 1,085/2,000 random cases.
+
+### 7.5 Hardware implications and limits
+
+The DP minimum (D_K) is still required, so this method does **not** reduce the O(KN²) DP transition count. Its potential benefit is removing the DP split/backpointer table and the backtracking phase; the candidate stores only K-1 boundaries. This may matter because the handoff assembler snapshot reports 987/1024 scratch words allocated.
+
+The actual saving is unknown until the exact source snapshot is committed and the RTL/microcode is changed in an isolated experiment. No RTL, GHDL, Diamond, timing, JEDEC, or board claim is made here.
