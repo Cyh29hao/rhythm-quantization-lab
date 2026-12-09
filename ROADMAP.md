@@ -34,8 +34,11 @@ Important: GHDL is unavailable in the current maintenance execution environment.
 **Status: blocked by missing successful synthesis**
 
 - [x] Audit the maximum-gap candidate shortcut: raw gaps are unsafe; conservative lower-bound gaps plus exact DP-SSE equality passed the software audit.
-- [ ] Decide whether natural-gap acceptance is existential across equal-SSE optima or preserves the current deterministic DP tie-break.
-- [ ] Prototype the backpointer-free candidate path in a separate RTL snapshot; preserve Q16 and all existing interfaces.
+- [x] Adopt existential acceptance across equal-SSE global optima; document tie behavior in D-014.
+- [x] Generate a backpointer-free Q16 microcode candidate with 741/768 scratch words and a 981-word EBR-targeted program ROM; pass instruction-level VM directed/random checks.
+- [ ] Run all six GHDL benches and seeded RTL/oracle comparison on the new candidate.
+- [ ] Run Diamond mapping/P&R; confirm LUT4 <= 4,320, EBR <= 10, zero timing errors, and export a fresh JEDEC.
+- [ ] Program the candidate, Verify, and compare SW2 raw vs SW3 processed playback on the physical board.
 - [ ] Prototype the exact quotient/remainder rewrite from [the width investigation](research/hardware-resource-investigation.md) in a separate RTL snapshot; preserve Q16 and all existing interfaces.
 - [ ] Re-run Diamond synthesis on the exact compact serial RTL snapshot and the width-reduced experiment.
 - [ ] Obtain an actual mapped resource report (LUT4, registers, EBR, distributed RAM if reported).
