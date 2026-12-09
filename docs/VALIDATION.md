@@ -107,3 +107,23 @@ Recorded output:
 - Seed 20261210: 2,000 random streams of length 3–64; no false negatives against accepted deterministic DP paths and no accepted non-optimal candidates. Raw-gap candidates had SSE above the DP minimum in 1,085 cases.
 
 This is software-level evidence, not a hardware result. The candidate path still needs the DP minimum, so it does not reduce DP transition count. It may eliminate backpointer storage; that benefit has not been measured. The tie-policy difference is unresolved, and no RTL was changed.
+
+
+## 8. Backpointer-free Q16 candidate — software and implementation gates
+
+Completed software checks:
+- Updated Q16 reference vs floating-point oracle: 1,000/1,000 seeded recordings matched K; output delta <= 1 ms.
+- Assembler generated 981 18-bit instructions and allocated 741/768 scratch words.
+- Generated VHDL case ROM was parsed back and matched all 981 assembler words exactly.
+- Instruction-level VM passed 16 directed vectors, one equal-SSE tie case, two exact 64-note/30-second boundary recordings, short captures and 120 random recordings; zero Hold/Rest mismatches. It executed 61,098,564 interpreted instructions total, maximum 1,206,509 for one recording.
+
+The planned EBR allocation is 10 total: 3 scratch, 2 program ROM, 1 lookup, 2 timing RAM, 2 take-memory RAM. This is arithmetic capacity planning, not a Diamond report.
+
+Not yet run on this new candidate:
+- GHDL six-bench regression, including cancel/restart;
+- seeded RTL/oracle comparison;
+- Diamond mapping and P&R, actual LUT4/FF/EBR use, timing closure;
+- fresh JEDEC export;
+- physical-board programming, Verify and listening.
+
+Do not transfer historical GHDL passes or the old eight-LED JEDEC to this candidate.
