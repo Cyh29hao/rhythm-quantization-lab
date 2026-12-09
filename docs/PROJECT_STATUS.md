@@ -75,4 +75,4 @@ A mathematically exact replacement for the wide DP intermediate \\(S^2\\) has be
 
 The new reference experiment passed 1,000,000 identity checks and 10,000 full-stream exact comparisons against the original Q16 implementation. Conservative bounds indicate a 46-bit large product and a 49-bit elbow-score path, compared with the original 52-bit square intermediate.
 
-This is a promising RTL optimization candidate, **not yet an RTL change or a successful synthesis result**. See [research/hardware-resource-investigation.md](hardware-resource-investigation.md) and [research/width_reduction_experiment.py](../research/width_reduction_experiment.py).
+This is a promising RTL optimization candidate, **not yet an RTL change or a successful synthesis result**. See [hardware-width investigation](../research/hardware-resource-investigation.md) and [research/width_reduction_experiment.py](../research/width_reduction_experiment.py).
