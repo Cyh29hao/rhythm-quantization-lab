@@ -138,3 +138,10 @@ The VM is not GHDL. The new candidate has not yet passed GHDL, Diamond mapping/P
 GitHub Actions run [48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177) successfully installed GHDL, materialized the candidate source artifacts, passed the Q16/float and bytecode VM checks, and passed the core `tb_rhythm_fit.vhd` regression. That core bench includes directed fixtures, limits, cancellation and restart.
 
 At the time of this update, the 70 seeded GHDL/oracle comparison step is still in progress. The full six-bench Windows integration regression, Diamond mapping/P&R, timing, JEDEC and physical-board listening have not yet been completed. The core GHDL pass must not be described as a Diamond or board pass.
+
+
+## 2026-12-09 — Q-format precision sweep
+
+Added research/q_precision_sweep.py and research/q_precision_sweep_2026-12-09.md. With seed 20261210 and 5,000 streams per configuration, Q14/256 and Q15/256 each produced five K-selection mismatches; Q15/512 produced two. Maximum output deviation reached 189 ms. Q16/256 produced zero K mismatches and a maximum 1 ms output deviation. All named fixtures passed.
+
+This supports retaining Q16 while pursuing exact width reduction and memory/ROM architecture optimization. Lowering Q precision is not an acceptable shortcut for the current algorithm.
