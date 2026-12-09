@@ -29,15 +29,27 @@ function Read-ResourceSummary([string]$MrpPath) {
     if (-not $lut.Success -or -not $ebr.Success) {
         throw "Could not parse LUT4/EBR resource counts from $MrpPath"
     }
+    $registers = $null
+    $registerLimit = $null
+    $slices = $null
+    $sliceLimit = $null
+    if ($reg.Success) {
+        $registers = [int]$reg.Groups[1].Value
+        $registerLimit = [int]$reg.Groups[2].Value
+    }
+    if ($slice.Success) {
+        $slices = [int]$slice.Groups[1].Value
+        $sliceLimit = [int]$slice.Groups[2].Value
+    }
     return [pscustomobject]@{
         LutUsed = [int]$lut.Groups[1].Value
         LutLimit = [int]$lut.Groups[2].Value
         EbrUsed = [int]$ebr.Groups[1].Value
         EbrLimit = [int]$ebr.Groups[2].Value
-        Registers = if ($reg.Success) { [int]$reg.Groups[1].Value } else { $null }
-        RegisterLimit = if ($reg.Success) { [int]$reg.Groups[2].Value } else { $null }
-        Slices = if ($slice.Success) { [int]$slice.Groups[1].Value } else { $null }
-        SliceLimit = if ($slice.Success) { [int]$slice.Groups[2].Value } else { $null }
+        Registers = $registers
+        RegisterLimit = $registerLimit
+        Slices = $slices
+        SliceLimit = $sliceLimit
     }
 }
 
