@@ -87,3 +87,14 @@ The mathematical argument shows that any partition passing the current natural-g
 A tie-policy issue remains: the current deterministic DP backpointer can select one optimum that fails natural-gap even when another equal-SSE optimum passes. The candidate path uses the latter. This behavior must be decided before changing the reference oracle or RTL.
 
 This path still computes the DP minimum and does not reduce its O(KN^2) arithmetic work. Its possible benefit is eliminating backpointer storage and reconstruction. No RTL was changed, and no GHDL, Diamond, timing, JEDEC, or board result follows from this software audit.
+
+
+## Backpointer-free Q16 hardware candidate — 2026-12-09
+
+A separate candidate RTL image and assembler have been generated. The DP still computes the global minimum SSE for each K; the candidate removes the 4 x 64 backpointer table and instead selects K-1 conservative lower-bound gaps, recomputes their exact Q16 partition SSE, and requires exact equality with the DP minimum plus the natural-gap test.
+
+Generated sizes: 981 x 18-bit program instructions (17,658 bits) and 741 allocated scratch words in a 768-word array. The planned EBR budget is 3 scratch + 2 program ROM + 1 lookup + 2 timing + 2 take-memory = 10 EBR. The program ROM uses a synchronous case statement with an EBR style attribute.
+
+Software checks: 1,000/1,000 Q16-vs-float seeded cases matched K with at most 1 ms output difference; the generated case ROM matched all 981 assembler instructions; instruction-level VM passed 16 directed vectors, one equal-SSE tie, two exact 64-note/30-second boundary recordings, short captures and 120 random recordings with zero Hold/Rest mismatches.
+
+The instruction-level VM is not GHDL. New-candidate GHDL regression, Diamond mapping/P&R, LUT4/EBR report, timing, JEDEC and physical-board listening are all **not yet done**. The eight-LED baseline remains the last board-verified build.
