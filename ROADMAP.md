@@ -1,6 +1,6 @@
 # Roadmap
 
-Last reviewed: 2026-12-09
+Last reviewed: 2026-12-10
 
 The order is intentionally conservative. The next goal is to make the current implementation reproducible and understand FPGA fit, not to add more features.
 
@@ -19,28 +19,31 @@ Completion condition: a fresh clone can reconstruct the source tree and trace ev
 
 ## P1 — Reproduce software and RTL verification
 
-**Status: partially evidenced**
+**Status: CI evidence established; Windows full-suite confirmation pending**
 
 - [x] Re-run the floating-point oracle from the extracted source package.
 - [x] Re-run the fixed-point reference comparison; recorded 1,000/1,000 K agreement and at-most-1 ms representative-value delta reproduce.
 - [x] Confirm the latest handoff's captured six-bench GHDL log and additional oracle/boundary logs are present in the source package.
-- [ ] Run GHDL on the exact committed source tree without editing the source or test expectations.
-- [ ] Record tool versions, exact commands, exit codes, and hashes of the tested files.
+- [x] Run the exact generated QR50 RTL through the core GHDL testbench in Actions run 48355934805.
+- [x] Run 70 seeded QR50 RTL/floating-oracle recordings: 70/70 passed.
+- [x] Record exact QR50 RTL SHA-256 and microcode/scratch sizes.
+- [ ] Run the full six-bench Windows integration suite against the exact QR50 artifact.
 
-Important: GHDL is unavailable in the current maintenance execution environment. The next run must use a machine with GHDL installed; until then, RTL verification is based on captured logs, not a fresh run.
+GHDL is unavailable in the local maintenance container, but GitHub Actions provides fresh Linux GHDL evidence. The six-bench Windows suite remains a separate project-integration check.
 
 ## P2 — Resolve the FPGA resource bottleneck
 
-**Status: blocked by missing successful synthesis**
+**Status: awaiting the first fresh Diamond map of QR50**
 
 - [x] Audit the maximum-gap candidate shortcut: raw gaps are unsafe; conservative lower-bound gaps plus exact DP-SSE equality passed the software audit.
 - [x] Adopt existential acceptance across equal-SSE global optima; document tie behavior in D-014.
 - [x] Generate a backpointer-free Q16 microcode candidate with 741/768 scratch words and a 981-word EBR-targeted program ROM; pass instruction-level VM directed/random checks.
-- [ ] Run all six GHDL benches and seeded RTL/oracle comparison on the new candidate.
+- [x] Run core GHDL regression and 70 seeded RTL/oracle comparisons on QR50 (Actions 48355934805; 70/70).
+- [ ] Run the full six-bench Windows integration suite on the exact QR50 artifact.
 - [ ] Run Diamond mapping/P&R; confirm LUT4 <= 4,320, EBR <= 10, zero timing errors, and export a fresh JEDEC.
 - [ ] Program the candidate, Verify, and compare SW2 raw vs SW3 processed playback on the physical board.
-- [ ] Prototype the exact quotient/remainder rewrite from [the width investigation](research/hardware-resource-investigation.md) in a separate RTL snapshot; preserve Q16 and all existing interfaces.
-- [ ] Re-run Diamond synthesis on the exact compact serial RTL snapshot and the width-reduced experiment.
+- [x] Prototype the exact quotient/remainder rewrite in a separate QR50 RTL snapshot; preserve Q16 and all existing interfaces.
+- [ ] Re-run Diamond synthesis on the exact QR50 RTL snapshot.
 - [ ] Obtain an actual mapped resource report (LUT4, registers, EBR, distributed RAM if reported).
 - [ ] Determine whether the current failure is logic capacity, memory inference, timing, or project/build configuration.
 - [ ] Re-evaluate scratch-memory allocation (current assembler snapshot: 987/1024 words allocated) after narrowing 46-bit DP values to three 16-bit words where safe.
@@ -79,3 +82,20 @@ SW3 is complete only when all four layers are separately evidenced:
 
 - [x] Validate banked-EBR candidate functionality: core GHDL and 70/70 seeded RTL/oracle recordings passed.
 - [ ] Obtain a fresh Diamond MRP and timing report for the banked candidate. Only continue to JEDEC if LUT4 <= 4,320, EBR <= 10, and timing closes.
+
+
+## Current best research candidate — QR50 (2026-12-10)
+
+The exact quotient/remainder transformation has been generated and passed its current CI gates:
+
+- 1,000,000 exact arithmetic identity checks and 1,000,000 bit-serial model checks passed.
+- 1,000/1,000 Q16 reference comparisons matched K; maximum output difference among equal-K cases was 1 ms.
+- Generated microcode: 975 words; scratch allocation: 735/768 words.
+- Core GHDL testbench passed.
+- Seeded RTL/oracle comparison: 70/70 passed.
+- Maximum observed seeded simulation latency: 6,209,238 clocks (~0.5174 s at 12 MHz).
+- Exact QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2.
+
+The exact tested RTL is available from [Actions artifact 16312227288](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). Use [the Windows/Diamond acceptance script](tools/verify_qr50_on_windows.ps1) against a fresh copy of the NOBP candidate project. The script does not run the old assembler and does not program the board.
+
+The next decision point is a fresh Diamond MRP. No LUT4/EBR fit, timing, JEDEC, or board claim exists until that local run produces the actual reports.
