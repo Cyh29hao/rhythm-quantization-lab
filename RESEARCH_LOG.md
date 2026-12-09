@@ -76,3 +76,25 @@ The first repository snapshot was created on `main` with:
 The source handoff package was extracted and inspected locally. The exact source manifest identifies the compact serial `rtl/rhythm_fit.vhd`, its testbench, project file, and comparison RTL by SHA-256. A source-only tar archive and an evidence archive were prepared in the working environment, but the archive upload attempt to GitHub was incomplete and the corrupt repository object was removed. Do not treat those archives as committed artifacts until a later upload is verified by fetching and checking the repository object.
 
 The current repository is the durable source of project memory. Each subsequent session should read this log, the decisions, roadmap, status, and recent commits before doing more work.
+
+
+## 2026-12-09 — Exact arithmetic-width reduction discovered
+
+The DP variance term contains \\(\lfloor S^2/n\rfloor\\). Directly forming \\(S^2\\) requires 52 bits at the current Q16 scale. Using \\(S=qn+r\\), with \\(q=\lfloor S/n\rfloor\\), gives the exact identity:
+
+\\[
+\\left\\lfloor\\frac{S^2}{n}\\right\\rfloor
+=q(S+r)+\\left\\lfloor\\frac{r^2}{n}\\right\\rfloor.
+\\]
+
+For N≤64 and durations ≤30,000ms, the large product is bounded by 46 bits, while the elbow score is bounded by 49 bits. This keeps the existing Q16 arithmetic and changes only how the same integer quotient is computed.
+
+Evidence:
+- 1,000,000 seeded quotient/remainder identity checks passed.
+- All 16 named fixtures produced identical K and output arrays.
+- 10,000 seeded complete streams produced exactly identical K and output arrays between the original Q16 reference and the reduced formula.
+- The experiment is reproducible with `python research/width_reduction_experiment.py`.
+
+Lower-precision Q12/Q14/Q15 variants were also tested and rejected as drop-in replacements because they introduced mismatches. The exact identity is therefore the preferred hardware optimization candidate.
+
+**Boundary:** this is a mathematical/software result only. No RTL has yet been changed, and no Diamond mapping or board result has been obtained for the optimized architecture. See [the hardware-width investigation](research/hardware-resource-investigation.md).
