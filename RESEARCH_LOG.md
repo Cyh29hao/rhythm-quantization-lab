@@ -118,3 +118,16 @@ Reproducible evidence in `research/max_gap_candidate_audit.py`:
 - raw-gap candidates exceeded the DP minimum in 1,085/2,000 random cases.
 
 Important boundary: this does not reduce the DP arithmetic recurrence or its O(KN^2) transition count. It may remove the need to store/backtrack the DP split table, but the resource saving is unmeasured. The tie case also exposes a specification choice: should acceptance mean that *some* globally optimal partition passes the natural-gap test, or should the current deterministic DP tie-break be preserved? No oracle or RTL behavior was changed in this audit.
+
+
+## 2026-12-09 — Backpointer-free Q16 microcode candidate generated
+
+The existential equal-SSE tie policy is adopted (see D-014). The hardware candidate retains the full Q16 DP minimum-SSE calculation for every K, but removes the 4 x 64 backpointer table. For each candidate K, it selects the K-1 largest conservative gap lower bounds, marks those boundaries, recomputes the candidate partition SSE using the same 52-bit multiply/divide interval-cost arithmetic, and accepts only on exact equality with the DP minimum plus the existing natural-gap test.
+
+Generated candidate: 981 18-bit program instructions (17,658 bits), represented as a synchronous case ROM with `syn_romstyle = "EBR"`; 741 allocated scratch words within a 768-word / three-EBR scratch array. The old scratch allocation was 987 words and required four 256-word EBR blocks.
+
+Planned EBR budget: scratch 3 + program ROM 2 + lookup 1 + timing RAM 2 + take-memory RAM 2 = 10 EBR. This is a resource plan only; it does not establish successful EBR inference or LUT4 fit. The previous compact-serial build used 6,022 LUT4 against the device limit of 4,320.
+
+Software evidence: Q16 reference vs floating oracle 1,000/1,000 seeded recordings matched K with output delta at most 1 ms; generated VHDL case ROM matches all 981 assembler instructions; instruction-level VM passed 16 directed vectors, one equal-SSE tie, two 64-note/30-second boundary recordings, short captures and 120 random recordings with zero Hold/Rest mismatches. Total 61,098,564 VM instructions, maximum 1,206,509 for one recording.
+
+The VM is not GHDL. The new candidate has not yet passed GHDL, Diamond mapping/P&R, timing, JEDEC export or physical-board listening. The known-good eight-LED baseline remains untouched.
