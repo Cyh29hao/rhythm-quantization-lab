@@ -1,0 +1,78 @@
+# Research log
+
+This file is the chronological record of decisions and evidence. The current technical definition lives in [DECISIONS.md](DECISIONS.md); the next actions live in [ROADMAP.md](ROADMAP.md). Avoid copying long derivations here when the research report already contains them.
+
+## 2026-12-07 — Project scope established
+
+The piano project was extended to a 16-key range and SW1–SW3 operation. The current research task is deliberately narrower than the whole piano: improve only the SW3 timing quantizer while preserving recording, pitch order, SW1 master enable, SW2 raw replay, LEDs, memory layout, and playback control.
+
+The original SW1–SW3 Codex scope is preserved in [docs/original-project-scope.md](docs/original-project-scope.md).
+
+## 2026-12-08 — Mathematical problem reframed
+
+The earlier common-grid method was judged too restrictive. The research target became a more general quantization problem: take a finite set of noisy continuous duration measurements and explain them using a small number of natural duration levels.
+
+Key decisions:
+- Hold (key-down duration) and Rest (release-to-next-onset duration) are separate data streams.
+- No requirement that levels be integer multiples of a single smallest beat.
+- Use log durations so relative variation is treated consistently across scales.
+- For fixed K, use exact one-dimensional contiguous-cluster DP rather than greedy splitting.
+- Choose K with an elbow score, then require natural-gap evidence.
+- Use the known 1 ms timer resolution to account conservatively for measurement uncertainty.
+- Permit a singleton cluster when it is clearly separated; do not impose a two-samples-per-class rule.
+- If the stream does not support a reliable partition, pass it through unchanged.
+- Rest=0 remains exactly zero.
+
+The complete derivation and limitations are in [research/algorithm-report.md](research/algorithm-report.md).
+
+## 2026-12-08 — Synthetic evaluation and counterexamples
+
+The research report records:
+- deterministic timing fixtures for the 49-note Bee melody and 25-note Jingle Bells phrase;
+- continuous-distribution false-quantization tests at several sample sizes;
+- recovery tests for 2–3 timing levels under multiplicative noise;
+- singleton-class tests;
+- close-cluster and 1 ms resolution counterexamples.
+
+Important interpretation: the Bee/Jingle pitch sequences were supplied as target melodies, but their Hold/Rest durations are synthetic fixtures, not recordings from the physical board. Monte Carlo rates apply only to the stated synthetic distributions and must not be described as real-user error guarantees.
+
+## 2026-12-09 — Fixed-point reference checked
+
+The captured fixed-point log reports Q16 log-domain arithmetic with a 256-segment lookup/interpolation reference:
+- maximum log-domain error: 0.986638 Q16 units;
+- 1,000 seeded cases (seed 20261209) matched the floating-point oracle's K decision;
+- representative duration outputs differed by at most 1 ms.
+
+In this ChatGPT maintenance session, both the floating-point oracle and fixed-point reference scripts were re-run from the extracted handoff package and reproduced their recorded outputs. GHDL was not installed in this execution environment, so no new RTL simulation claim is made here.
+
+## 2026-12-09 — Compact serial RTL handoff
+
+The latest handoff archive describes a compact serial implementation:
+- shared arithmetic datapath;
+- on-chip program ROM for the DP instruction sequence;
+- exact one-dimensional DP retained; the greedy-split alternative was not merged.
+
+The captured latest regression log records six GHDL benches passing in an isolated copy, with separate oracle and long-duration boundary tests. Some legacy SW3 assertions are adapted in the temporary regression copy; this detail must remain visible when describing the evidence.
+
+## 2026-12-09 — FPGA fit remains unresolved
+
+The captured Diamond evidence is not a successful build:
+- two earlier implementations are recorded at 6,254 and 6,022 LUT4;
+- the target LCMXO2-4000HC has 4,320 LUT4;
+- the compact serial candidate has incomplete synthesis evidence and no successful map, place-and-route, timing closure, or JEDEC export;
+- the preserved eight-LED common-grid version remains the last known-good programmed and Verify-passed baseline.
+
+Therefore simulation success must not be conflated with device fit or board acceptance.
+
+## 2026-12-09 — Repository bootstrap and context recovery
+
+The first repository snapshot was created on `main` with:
+- project README;
+- mathematical report and floating-point oracle;
+- implementation specification;
+- original project scope;
+- project status and validation summary.
+
+The source handoff package was extracted and inspected locally. The exact source manifest identifies the compact serial `rtl/rhythm_fit.vhd`, its testbench, project file, and comparison RTL by SHA-256. A source-only tar archive and an evidence archive were prepared in the working environment, but the archive upload attempt to GitHub was incomplete and the corrupt repository object was removed. Do not treat those archives as committed artifacts until a later upload is verified by fetching and checking the repository object.
+
+The current repository is the durable source of project memory. Each subsequent session should read this log, the decisions, roadmap, status, and recent commits before doing more work.
