@@ -82,7 +82,7 @@ This is a promising RTL optimization candidate, **not yet an RTL change or a suc
 
 A software-level audit now exists for a possible DP storage optimization. Raw maximum-gap partitions are not globally optimal in general. A safer candidate uses the K-1 largest conservative Q16 gap lower bounds, then requires exact equality between candidate SSE and the global DP minimum plus the existing natural-gap test.
 
-The mathematical argument shows that any partition passing the current natural-gap condition must use those K-1 conservative lower-bound gaps as its boundaries. The equality gate certifies global optimality under the same Q16 integer objective. Exhaustive small-grid testing covered 12,430 (values, K) cases and matched enumeration of all optimal partitions for the existential acceptance rule; 2,000 seeded random streams produced no false negatives against accepted DP paths or accepted non-optimal candidates.
+The mathematical argument shows that any partition passing the current natural-gap condition must use those K-1 conservative lower-bound gaps as its boundaries. The equality gate certifies global optimality under the same Q16 integer objective. Exhaustive small-grid testing covered 12,430 (values, K) cases and matched enumeration of all optimal partitions for the existential acceptance rule; 2,000 seeded random streams produced no false negatives against accepted deterministic DP paths and no accepted non-optimal candidates.
 
 A tie-policy issue remains: the current deterministic DP backpointer can select one optimum that fails natural-gap even when another equal-SSE optimum passes. The candidate path uses the latter. This behavior must be decided before changing the reference oracle or RTL.
 
