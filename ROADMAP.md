@@ -33,9 +33,11 @@ Important: GHDL is unavailable in the current maintenance execution environment.
 
 **Status: blocked by missing successful synthesis**
 
-- [ ] Re-run Diamond synthesis on the exact compact serial RTL snapshot.
+- [ ] Prototype the exact quotient/remainder rewrite from [the width investigation](research/hardware-resource-investigation.md) in a separate RTL snapshot; preserve Q16 and all existing interfaces.
+- [ ] Re-run Diamond synthesis on the exact compact serial RTL snapshot and the width-reduced experiment.
 - [ ] Obtain an actual mapped resource report (LUT4, registers, EBR, distributed RAM if reported).
 - [ ] Determine whether the current failure is logic capacity, memory inference, timing, or project/build configuration.
+- [ ] Re-evaluate scratch-memory allocation (current assembler snapshot: 987/1024 words allocated) after narrowing 46-bit DP values to three 16-bit words where safe.
 - [ ] Compare the compact serial RTL with the ROM-case experiment without silently replacing exact DP with greedy splitting.
 - [ ] If it still does not fit, create a separate experiment branch in the research record: prove an optimization or approximation before changing the implementation.
 - [ ] Only after mapping fits, run place-and-route and inspect 12 MHz setup/hold.
