@@ -65,3 +65,5 @@ An incomplete archive object was detected and removed on 2026-12-09. The reposit
 | `hardware/candidates/test_nobp_microcode.py.xz` | `52ec6f57be673c895c1b06563a3a76c8368fa9ec56adfdee805363c69c04a612` | `1b035c6f765eac695cde8fb93c3baaeb987c5453ec24ed47738543f0b30c178b` | Directed, tie, 64-note, 30-second and random VM tests. |
 | `hardware/candidates/check_rtl.py.xz` | `6f2c693bc57be5baf979e2883f4ddc7b8619f9c2e44f3ca3e9f9b05600cc67f3` | `ba0e46876e4e2eb34b337c86ac2540910ad775883ecfcb524732b12cd9b971bb` | Seeded GHDL/oracle test generator. |
 | `hardware/candidates/tb_rhythm_fit.vhd.xz` | `b4be4b0038f23527ea3a0643cd7279481c9dace63e4dc9f0a85ec30bbcc4763e` | `22514b56d8eacd6a3e0d934360f912cd30660e62d4c7e5d5097f30f9d2454fc7` | Core RTL testbench including cancellation/restart. |
+
+| `hardware/candidates/v2/make_ebr_banked_candidate.py` | GitHub main; generated RTL SHA-256 `562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7` | Reproducible structural transformation: two synchronous EBR ROM banks and three 256x16 scratch RAM banks. Validated by GHDL workflow run 48340151526 (70/70 random recordings). |
