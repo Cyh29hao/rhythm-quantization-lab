@@ -1,4 +1,4 @@
-# Project status — 2026-12-09
+# Project status — 2026-12-09 (repository maintenance update)
 
 ## Executive state
 
@@ -12,6 +12,12 @@
 | Diamond mapping / P&R | **Not passed / incomplete** | No successful mapping, timing closure, or JEDEC export for the compact serial candidate is recorded. |
 | On-board acceptance | Not done for the new candidate | The old eight-LED baseline is the last verified programmed build. |
  
+## Repository state
+
+The documentation and research reference files are committed to `main`. The exact RTL source archive and raw evidence archive have been extracted and inspected in the maintenance workspace, but they are **not yet committed as downloadable repository artifacts**. A previous binary upload attempt was incomplete, detected by checking the Git blob size, and removed. No corrupt archive is retained on `main`.
+
+The source manifest and checksums are recorded in [docs/SOURCE_MANIFEST.md](SOURCE_MANIFEST.md). Do not mark source preservation complete until a fresh GitHub fetch can reconstruct and checksum the archive.
+
 ## Latest source snapshot
 
 The latest handoff archive is named:
