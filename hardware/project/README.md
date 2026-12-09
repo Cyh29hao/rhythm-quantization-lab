@@ -47,3 +47,8 @@ The build pipeline must materialize those files, apply the committed banked-EBR 
 ## Status boundary
 
 This is a reproducible source snapshot, **not a board-ready release**. The QR50 candidate has passed its core GHDL bench and 70 seeded RTL/oracle recordings, but the six-bench integration regression, Diamond mapping/place-and-route, timing closure, JEDEC export and physical board acceptance are still separate gates. Never treat this archive alone as proof of a flashable build.
+
+
+## Reviewed integration patch
+
+The reproducible build applies `patches/patch_display_mode_subtype.py` to the extracted `rtl/lab5_top.vhd` before GHDL and Diamond. It adds a 0–15 display-only signal between the 0–3 mode output and the generic 0–15 seven-segment decoder input. The original narrow control signal and all behavior remain unchanged. Exact input/output hashes and rationale are documented in `patches/README.md`.
