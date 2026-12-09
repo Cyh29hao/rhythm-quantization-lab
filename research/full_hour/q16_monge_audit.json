@@ -1,0 +1,39 @@
+{
+  "adjacent_minor": {
+    "i": 0,
+    "intervals_half_open": {
+      "C_i1_j": [1, 10],
+      "C_i1_j1": [1, 11],
+      "C_i_j": [0, 10],
+      "C_i_j1": [0, 11]
+    },
+    "j": 10,
+    "q16_costs": {
+      "C_i1_j": 8,
+      "C_i1_j1": 9,
+      "C_i_j": 15,
+      "C_i_j1": 15
+    },
+    "q16_lhs": 24,
+    "q16_rhs": 23,
+    "q16_violation": 1,
+    "unrounded_lhs": "45/2",
+    "unrounded_rhs": "250/11",
+    "unrounded_rhs_minus_lhs": "5/22"
+  },
+  "duration_ms_sorted": [
+    29528, 29528,
+    29529, 29529, 29529, 29529, 29529, 29529, 29529, 29529, 29529,
+    29530, 29530, 29530, 29530, 29530
+  ],
+  "experiment": "Q16 interval-cost Monge audit",
+  "log2_q16": [
+    973196, 973196,
+    973199, 973199, 973199, 973199, 973199, 973199, 973199, 973199, 973199,
+    973202, 973202, 973202, 973202, 973202
+  ],
+  "log_lut_segments": 256,
+  "q_format": "Q16",
+  "reference_dp_leftmost_argmins_monotone_on_this_witness": true,
+  "interpretation": "The Q16 floor in the interval objective breaks the standard Monge quadrangle inequality on this valid sorted duration stream. This does not by itself prove that DP row argmins are non-monotone; it does mean a real-valued Monge proof cannot certify an exact divide-and-conquer optimization for the integer Q16 objective."
+}
