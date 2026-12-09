@@ -91,3 +91,19 @@ Recorded output:
 - conservative elbow-score bound: 49 bits.
 
 This confirms exact software equivalence of the arithmetic rewrite. It does not establish RTL correctness, LUT savings, FPGA fit, timing closure, or board behavior.
+
+
+## 7. Conservative-gap DP candidate audit
+
+Command: `python research/max_gap_candidate_audit.py`
+
+The script imports the Q16 log, conservative gap-bound, and exact quotient/remainder helpers from `research/width_reduction_experiment.py`. All candidate/DP SSE comparisons use the same integer Q16 interval-cost objective.
+
+Recorded output:
+- `[100,110,150,200,250]`, K=2: raw-largest-gap SSE 0.282459; DP minimum 0.238922. The raw candidate is not DP-optimal.
+- `[2,3,1000,1300,1400,1500,1600]`, K=3: the raw-gap candidate is not DP-optimal, while the conservative-lower-gap candidate exactly matches the DP minimum (SSE 0.220959) and passes the natural-gap test.
+- `[2,4,16,32]`, K=3: two equal-SSE optima exist. The deterministic DP path fails natural-gap; the conservative candidate has the same minimum SSE and passes.
+- 12,430 exhaustive small-grid (values, K) cases matched exhaustive enumeration of all minimum-SSE partitions for the existential natural-gap rule; 1,449 candidate acceptances and 16 deterministic tie-break recoveries.
+- Seed 20261210: 2,000 random streams of length 3–64; no false negatives against accepted deterministic DP paths and no accepted non-optimal candidates. Raw-gap candidates had SSE above the DP minimum in 1,085 cases.
+
+This is software-level evidence, not a hardware result. The candidate path still needs the DP minimum, so it does not reduce DP transition count. It may eliminate backpointer storage; that benefit has not been measured. The tie-policy difference is unresolved, and no RTL was changed.
