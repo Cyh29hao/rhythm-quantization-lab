@@ -1,4 +1,4 @@
-# Project status — 2026-12-09 (repository maintenance update)
+# Project status — 2026-12-10 (QR50 exact-arithmetic candidate update)
 
 ## Executive state
 
@@ -6,15 +6,15 @@
 |---|---|---|
 | Mathematical formulation | Candidate selected | Log-domain 1-D DP + elbow score + conservative natural-gap criterion. |
 | Floating-point oracle | Available | Reproduces the named deterministic examples and rejection cases. |
-| Fixed-point reference | Validated against float oracle | 1,000 seeded cases matched K; representative values were within 1 ms. This is a software numerical comparison, not an RTL synthesis result. |
-| Compact serial RTL | Implemented in the handoff snapshot | RTL source and testbenches are present in the 2026-12-09 handoff archive. |
-| GHDL regression | Recorded pass | Six benches pass in the latest captured run; separate oracle and boundary checks also pass. The regression script uses an isolated copy and adapts obsolete SW3 expectations there. |
+| Fixed-point reference | Validated against float oracle | QR50 CI reproduced 1,000/1,000 K matches; maximum representative-value difference among equal-K cases was 1 ms. This is a software numerical comparison, not a synthesis result. |
+| Compact serial RTL | QR50 exact-arithmetic candidate generated | 975 microcode words, 735/768 scratch words; exact Q16 quotient/remainder identity. Generated RTL SHA-256 is recorded below. |
+| GHDL regression | QR50 CI pass | Core QR50 GHDL testbench passed and 70/70 seeded RTL/oracle recordings matched. The full six-bench Windows integration suite remains pending. |
 | Diamond mapping / P&R | **Not passed / incomplete** | No successful mapping, timing closure, or JEDEC export for the compact serial candidate is recorded. |
 | On-board acceptance | Not done for the new candidate | The old eight-LED baseline is the last verified programmed build. |
  
 ## Repository state
 
-The documentation and research reference files are committed to `main`. The exact RTL source archive and raw evidence archive have been extracted and inspected in the maintenance workspace, but they are **not yet committed as downloadable repository artifacts**. A previous binary upload attempt was incomplete, detected by checking the Git blob size, and removed. No corrupt archive is retained on `main`.
+The research scripts, compressed candidate RTL/reference sources, QR50 generator, CI workflow, and local Windows/Diamond acceptance script are committed to `main`. The full 80-file NOBP candidate project ZIP is preserved in the user's Library and was inspected for the local handoff; it is not yet mirrored as a complete GitHub project archive. The exact generated QR50 RTL is retained as a 30-day GitHub Actions artifact (run 48355934805), while its generator and hashes are committed.
 
 The source manifest and checksums are recorded in [docs/SOURCE_MANIFEST.md](SOURCE_MANIFEST.md). Do not mark source preservation complete until a fresh GitHub fetch can reconstruct and checksum the archive.
 
@@ -60,13 +60,12 @@ It matches the separately supplied `实验五_电子琴_SW3八灯版_最终候�
 
 ## Next engineering milestone
 
-Do not start another algorithm redesign until the current source is independently re-run and the resource bottleneck is understood. The next decision should be based on:
-1. exact RTL and generated ROM contents;
-2. GHDL regression on the unmodified source tree;
-3. synthesis-only resource report for the compact serial version;
-4. whether the target can fit the design before spending effort on place-and-route.
+The next action is a local Windows acceptance run using the exact QR50 RTL artifact and the preserved candidate project copy. Use [tools/verify_qr50_on_windows.ps1](../tools/verify_qr50_on_windows.ps1), which runs the six project benches, 70 seeded RTL/oracle cases, Diamond mapping/P&R, timing, resource parsing and JEDEC hashing. The immediate hardware gates are:
+1. actual LUT4 <= 4,320 and EBR <= 10 in the fresh MRP;
+2. zero setup/hold timing errors at 12 MHz;
+3. fresh JEDEC and recorded SHA-256.
 
-If the exact DP architecture cannot fit, evaluate a mathematically explicit approximation or a more efficient DP implementation as a new branch. Do not silently substitute a greedy method while continuing to claim exact DP.
+If mapping fails, retain the MRP and build log, identify the measured bottleneck, and make one isolated follow-up optimization. Do not claim a fit or JEDEC based on GHDL. Do not program the board until Diamond passes.
 
 
 ## Exact arithmetic-width investigation — 2026-12-09
@@ -139,3 +138,23 @@ A reproducible structural RTL generator and CI workflow have been added:
 The transformation keeps the exact NOBP Q16 microcode and datapath. It explicitly banks the 981 x 18-bit program ROM into two synchronous EBR-attributed banks and the 768-word scratch store into three 256 x 16 block-RAM banks. The intended purpose is to trade one scratch EBR for a second dedicated program-ROM EBR, reducing ROM decode logic while keeping the planned total at 10 EBR. This is a resource hypothesis pending a Diamond report, not a synthesis claim.
 
 The banked RTL has passed the core GHDL testbench and 70/70 seeded RTL/oracle recordings in Actions run 48340151526. The maximum observed random-recording latency was 6,905,117 clocks (about 0.576 s at 12 MHz). The exact tested RTL SHA-256 is 562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7. The Windows full regression and Diamond build remain necessary before a board package can be approved.
+
+
+## QR50 exact-arithmetic candidate — 2026-12-10
+
+A new candidate replaces each wide Q16 term floor(S*S/n) with the exact identity floor(S*S/n) = q*(S+r) + floor(r*r/n), where S=q*n+r. Q16 values, DP objective, elbow score and natural-gap semantics are preserved.
+
+CI run [48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805) completed successfully:
+- 1,000,000/1,000,000 quotient identity checks passed.
+- 1,000,000/1,000,000 bit-serial arithmetic model checks passed.
+- Q16 reference: 1,000/1,000 K matches against floating oracle; maximum output delta among equal-K cases 1 ms.
+- Generated program: 975 x 18-bit words; scratch allocation 735/768 words.
+- Core GHDL testbench: PASS.
+- Seeded GHDL/floating-oracle recordings: 70/70 PASS.
+- Maximum observed seeded simulation latency: 6,209,238 clocks (~0.5174 s at 12 MHz); this is simulation latency, not a Diamond timing measurement.
+
+Exact tested QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2.
+
+The exact source artifact is [sw3-qr50-exact-tested-rtl, run 48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). The local Windows/Diamond procedure is documented in [QR50_WINDOWS_HANDOFF.md](../tools/QR50_WINDOWS_HANDOFF.md).
+
+**Still not established:** Diamond mapping, LUT4/EBR usage, place-and-route, 12 MHz timing, JEDEC export, or physical-board listening. The eight-LED/common-grid image remains the only board-verified version.
