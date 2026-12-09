@@ -1,0 +1,76 @@
+# Validation record
+
+This page summarizes the evidence included in the 2026-12-09 compact-serial handoff archive. The logs themselves should be retained alongside the source snapshot when the hardware directory is populated.
+
+## 1. Floating-point oracle
+
+The recorded oracle output is:
+
+- C_PHRASE Hold: `[167, 167, 380, 167, 167, 380, 167]`
+- C_PHRASE Rest: `[0, 34, 201, 34, 34, 201, 0]`
+- C_PHRASE selected classes: `K_H=2, K_R=2`
+- Bee49 selected classes: `K_H=2, K_R=2`; centers Hold `[160, 375]`, Rest `[35, 191]`
+- Jingle25 selected classes: `K_H=3, K_R=2`; centers Hold `[165, 333, 453]`, Rest `[31, 162]`
+- `[100] * 10 + [101]`: rejected
+- `[100] * 10 + [110]`: K=2
+- all-singleton stream `[100,200,400,800,1600,3200]`: rejected
+
+The Bee49 and Jingle25 Hold/Rest durations are deterministic synthetic fixtures, not measurements captured from the physical board. Their pitch sequences were supplied as target melodies; the timing arrays were constructed for algorithm regression.
+
+## 2. Fixed-point numerical comparison
+
+The captured `fixed-point-reference.log` reports:
+- Q16 log-domain maximum error: 0.986638 Q16 units;
+- all named fixtures chose the same K in floating-point and fixed-point references;
+- seed `20261209`: 1,000/1,000 cases matched K;
+- representative outputs differed by at most 1 ms.
+
+This validates the software fixed-point reference against the software floating-point oracle. It does not prove that the RTL ROM/LUT arithmetic is equivalent, nor that the design fits the FPGA.
+
+## 3. GHDL
+
+### Baseline
+
+`ghdl-baseline.log` records the original six-bench baseline before the non-uniform RTL change. The old SW3 expectations pass, including the previous 190 ms best-grid fixture.
+
+### Latest compact-serial regression
+
+`ghdl-new.log` records all six original benches passing in an isolated copy. The script states that only obsolete SW3 timing/LED expectations and their descriptions are adapted in that copy.
+
+Recorded coverage includes:
+- 16 pitches and display digits;
+- score playback and control;
+- live recording, repeated notes, overlapping keys, stop/restart;
+- both 49-note melodies;
+- 64-note capacity and note order;
+- SW1 disable/re-enable and KEY4 clear behavior;
+- debounce and 8 ms recordings;
+- original Hold/Rest replay;
+- independent Hold/Rest quantization;
+- per-event output, fallback, limits, cancel/restart;
+- adjustment indicator and per-note Hold/Rest direction behavior.
+
+The earlier `ghdl-host-timeout.log` is a failed/timeout run. It is retained as evidence of an earlier test-runner timeout; it must not be reported as the final regression result.
+
+### Additional oracle and boundary tests
+
+- `ghdl-oracle-bram.log`: eight seeded recordings matched the oracle timing and fit decisions.
+- `ghdl-oracle-bram-latency.log`: five actual RTL inputs matched the oracle; the log also records completion clocks for those inputs.
+- `ghdl-long-centers.log`: four fixtures near the 30-second timing boundary passed.
+- `ghdl-latency.log`: recorded completion latency for the seven-event phrase, Jingle25, Bee49, and full 64-note case. Full64 completed in 1,559,234 clocks in that isolated test.
+
+A separate older `ghdl-oracle.log` records 70 seeded RTL inputs passing, but the handoff note identifies this as an earlier version. Do not combine it with the latest eight-case result without noting the source-version difference.
+
+## 4. Diamond
+
+The latest handoff note is explicit: there is no successful mapping report, no place-and-route timing report, and no new JEDEC for the compact serial candidate.
+
+Two early versions are recorded at 6,254 and 6,022 LUT4, above the target device's 4,320 LUT4 capacity. The compact serial candidate and ROM-case experiment have incomplete synthesis logs. The captured `diamond-build.log` ends in a map failure:
+
+`ERROR - map: Design doesn't fit into device specified`
+
+The `diamond-summary.log` records JEDEC export failure. These are not passing build results.
+
+## 5. Physical board
+
+The old eight-LED baseline is recorded as programmed and Verify-passed. The compact serial non-uniform candidate has not been recorded as successfully programmed or listened to on the physical board. Final acceptance still requires comparing SW2 raw replay and SW3 processed replay using the same recorded performance.
