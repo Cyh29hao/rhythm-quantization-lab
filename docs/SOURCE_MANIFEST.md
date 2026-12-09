@@ -55,3 +55,13 @@ An incomplete archive object was detected and removed on 2026-12-09. The reposit
 |---|---|---|
 | `hardware/candidates/rhythm_fit_nobp.vhd.xz` | compressed SHA-256 `b20493d90471f5928522399aaedc6898ed527984b8522bc5668ee6aafa45413b`; decompressed VHDL SHA-256 `18e0184cf1f4d7599eea835edb353a7848ccec8ecaba6eaa555e9920a4b6637b`; Git blob `8c173e62669a28df564da1d097b853fbcefa319b` | Backpointer-free candidate VHDL, 981 instruction case ROM, 768-word scratch array. |
 | `hardware/candidates/assemble_fitter_nobp.py.xz` | compressed SHA-256 `2a0f0d5942c2ebea259e35c676018ec3c5f61d8be4fd78973cfb5062dd83591c`; decompressed Python SHA-256 `9e3eb46a41cfa0addd277d2efd4620405eaf0b2307a0714a65ecd332308e7ee0`; Git blob `27af28dac4ac67b0c24d094088c820bec05780fa` | Reproducible assembler for the candidate program and scratch allocation. |
+
+
+| Candidate validation artifact | Compressed SHA-256 | Decompressed SHA-256 | Purpose |
+|---|---|---|---|
+| `hardware/candidates/fixed_point_reference.py.xz` | `9e467b92f84c4889793adcc1bae4da29c235cec631926b16ecc574329d309416` | `1be555505ac7308887f9fbe0e912052cc6dc0d7837aca5c460f9efa03cddf7a5` | Q16 reference and 1,000-case comparison. |
+| `hardware/candidates/sw3_nonuniform_oracle.py.xz` | `c57436eafc1ad06ddd9260489902cd3f293254bdf0580f4c615728ed3e2432b2` | `2220d834dee19aedceca22eb4fedd22f42555cc0ce85e78e3d402c3041a0d447` | Floating-point oracle with existential tie policy. |
+| `hardware/candidates/bytecode_vm.py.xz` | `563540e1ad4176a03d0ed5554cd4ee047a3e5c828f0b10bd4bd06a1ce2027630` | `77a2477263fb66fc025cce014f652ad7fb2506534ce1674da3d5d5440d89b5a1` | Instruction-level bytecode interpreter. |
+| `hardware/candidates/test_nobp_microcode.py.xz` | `52ec6f57be673c895c1b06563a3a76c8368fa9ec56adfdee805363c69c04a612` | `1b035c6f765eac695cde8fb93c3baaeb987c5453ec24ed47738543f0b30c178b` | Directed, tie, 64-note, 30-second and random VM tests. |
+| `hardware/candidates/check_rtl.py.xz` | `6f2c693bc57be5baf979e2883f4ddc7b8619f9c2e44f3ca3e9f9b05600cc67f3` | `ba0e46876e4e2eb34b337c86ac2540910ad775883ecfcb524732b12cd9b971bb` | Seeded GHDL/oracle test generator. |
+| `hardware/candidates/tb_rhythm_fit.vhd.xz` | `b4be4b0038f23527ea3a0643cd7279481c9dace63e4dc9f0a85ec30bbcc4763e` | `22514b56d8eacd6a3e0d934360f912cd30660e62d4c7e5d5097f30f9d2454fc7` | Core RTL testbench including cancellation/restart. |
