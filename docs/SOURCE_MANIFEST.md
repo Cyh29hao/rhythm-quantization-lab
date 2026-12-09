@@ -41,3 +41,10 @@ A binary upload is not complete merely because the GitHub write API returns a co
 5. the extracted key-file hashes match the manifest.
 
 An incomplete archive object was detected and removed on 2026-12-09. The repository currently contains no such corrupt binary.
+
+
+## New reproducible research artifact
+
+| Path | SHA-256 | State |
+|---|---|---|
+| `research/width_reduction_experiment.py` | `39ee6085505cacaacf4a2c170af07f901fab888f768bcf3c97d858bdfc6380f6` | Committed to `main`; verifies the exact quotient/remainder identity and 10,000 complete-stream equivalence cases. |
