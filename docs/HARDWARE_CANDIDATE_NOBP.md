@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09  
 **Branch:** `main`  
-**Status:** software, instruction-level VM and core GHDL testbench passed; 70 seeded GHDL/oracle recordings in progress; Diamond and board acceptance pending.
+**Status:** software, instruction-level VM, core GHDL testbench and 70 seeded GHDL/oracle recordings passed on the banked-EBR candidate; Diamond and board acceptance pending.
 
 ## Algorithm and tie policy
 
@@ -42,7 +42,7 @@ The VM checks assembler control flow, scratch addressing and output behavior; se
 
 ## Next acceptance gates
 
-1. Finish the 70 seeded GHDL/oracle recordings currently running in GitHub Actions.
+1. [x] Finish the 70 seeded GHDL/oracle recordings in GitHub Actions (70/70 passed).
 2. Run the full six-bench Windows integration suite.
 3. Run Diamond mapping/P&R and inspect actual LUT4/FF/EBR and timing reports.
 4. Export a fresh JEDEC.
@@ -61,4 +61,4 @@ A new isolated generator is committed at hardware/candidates/v2/make_ebr_banked_
 
 The old Diamond MRP listed four 256-deep scratch EBRs and 10 EBRs total. The intended new allocation is 3 scratch + 2 program ROM + 1 lookup + 2 timing + 2 take-memory = 10 EBR. This is a mapping target, not an observed result; only the next Diamond MRP can confirm whether LSE inferred the memories as intended and whether the LUT4 count fell.
 
-The banked candidate's core GHDL regression has passed in [workflow run 48340151526](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48340151526). The 70 seeded RTL/oracle comparisons in that run are still in progress. The full Windows six-bench suite, Diamond mapping/P&R, timing, JEDEC and board acceptance remain pending.
+The banked candidate's core GHDL regression and all 70 seeded RTL/oracle recordings passed in [workflow run 48340151526](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48340151526). The maximum observed random-recording latency was 6,905,117 clocks (about 0.576 s at 12 MHz). The exact tested RTL SHA-256 is 562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7. The full Windows six-bench suite, Diamond mapping/P&R, timing, JEDEC and board acceptance remain pending.
