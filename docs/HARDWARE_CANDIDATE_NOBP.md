@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09  
 **Branch:** `main`  
-**Status:** software and instruction-level VM validated; GHDL, Diamond and board acceptance pending.
+**Status:** software, instruction-level VM and core GHDL testbench passed; 70 seeded GHDL/oracle recordings in progress; Diamond and board acceptance pending.
 
 ## Algorithm and tie policy
 
@@ -38,12 +38,12 @@ This is a capacity plan, not a synthesis result. The prior compact serial candid
 - Instruction-level VM: 16 directed vectors, one equal-SSE tie, two exact 64-note/30-second boundary recordings, short captures and 120 random recordings; zero Hold/Rest mismatches.
 - Total VM work: 61,098,564 interpreted instructions; maximum 1,206,509 for one recording.
 
-The VM checks assembler control flow, scratch addressing and output behavior. It is not GHDL simulation.
+The VM checks assembler control flow, scratch addressing and output behavior; separately, the core `tb_rhythm_fit.vhd` GHDL regression has passed on [GitHub Actions run 48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177), including directed, limit, cancellation and restart cases.
 
 ## Next acceptance gates
 
-1. Run all six GHDL benches, including cancel/restart.
-2. Run 70 seeded RTL/oracle recordings.
+1. Finish the 70 seeded GHDL/oracle recordings currently running in GitHub Actions.
+2. Run the full six-bench Windows integration suite.
 3. Run Diamond mapping/P&R and inspect actual LUT4/FF/EBR and timing reports.
 4. Export a fresh JEDEC.
 5. Program the candidate copy, run Erase/Program/Verify, then listen to SW2 raw and SW3 processed replay using the same recording.
