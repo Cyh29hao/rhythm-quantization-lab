@@ -137,7 +137,7 @@ The VM is not GHDL. The new candidate has not yet passed GHDL, Diamond mapping/P
 
 GitHub Actions run [48329502177](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48329502177) successfully installed GHDL, materialized the candidate source artifacts, passed the Q16/float and bytecode VM checks, and passed the core `tb_rhythm_fit.vhd` regression. That core bench includes directed fixtures, limits, cancellation and restart.
 
-At the time of this update, the 70 seeded GHDL/oracle comparison step is still in progress. The full six-bench Windows integration regression, Diamond mapping/P&R, timing, JEDEC and physical-board listening have not yet been completed. The core GHDL pass must not be described as a Diamond or board pass.
+The banked-EBR candidate completed the 70 seeded GHDL/oracle comparison: all 70 recordings matched the floating oracle's timing and fit decisions. The maximum observed random-recording latency was 6,905,117 clocks (about 0.576 s at 12 MHz). The full six-bench Windows integration regression, Diamond mapping/P&R, timing, JEDEC and physical-board listening have not yet been completed. The GHDL pass must not be described as a Diamond or board pass.
 
 
 ## 2026-12-09 — Q-format precision sweep
