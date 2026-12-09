@@ -27,8 +27,8 @@ See [Project status](docs/PROJECT_STATUS.md) and [Validation record](docs/VALIDA
 
 - `research/` — mathematical report, floating-point oracle, and implementation specification.
 - `docs/` — project scope, status, validation record, and engineering notes.
-- `hardware/` — FPGA source snapshots, build inputs, and preserved baseline (being populated from the 2026-12-09 handoff package).
-- `evidence/` — reproducible test scripts and captured GHDL / fixed-point / Diamond logs.
+- The exact 2026-12-09 FPGA handoff archive and preserved baseline have been inspected and checksummed, but **the source archive and raw logs are not yet committed in this initial documentation snapshot**. See [Project status](docs/PROJECT_STATUS.md) for hashes and limitations.
+- `evidence/` and `hardware/` are intended locations for the source snapshots and raw evidence when those artifacts are added.
 
 ## Mathematical problem in one paragraph
 
