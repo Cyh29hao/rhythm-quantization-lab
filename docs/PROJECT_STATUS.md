@@ -1,4 +1,4 @@
-# Project status — 2026-12-10 (QR50 exact-arithmetic candidate update)
+# Project status — 2026-12-10
 
 ## Executive state
 
@@ -8,10 +8,12 @@
 | Floating-point oracle | Available | Reproduces the named deterministic examples and rejection cases. |
 | Fixed-point reference | Validated against float oracle | QR50 CI reproduced 1,000/1,000 K matches; maximum representative-value difference among equal-K cases was 1 ms. This is a software numerical comparison, not a synthesis result. |
 | Compact serial RTL | QR50 exact-arithmetic candidate generated | 975 microcode words, 735/768 scratch words; exact Q16 quotient/remainder identity. Generated RTL SHA-256 is recorded below. |
-| GHDL regression | QR50 CI pass | Core QR50 GHDL testbench passed and 70/70 seeded RTL/oracle recordings matched. The full six-bench Windows integration suite remains pending. |
-| Diamond mapping / P&R | **Not passed / incomplete** | No successful mapping, timing closure, or JEDEC export for the compact serial candidate is recorded. |
+| GHDL regression | Passed | Core and 70/70 seeded comparisons passed; five system benches passed with the display subtype bridge. |
+| Diamond mapping / P&R | **QR50 passed** | 3736/4320 LUT4, 10/10 EBR, no 12 MHz setup/hold errors; matching JEDEC exported and verified. |
 | On-board acceptance | Not done for the new candidate | The old eight-LED baseline is the last verified programmed build. |
  
+See [QR50 acceptance](QR50_ACCEPTANCE_2026-12-10.md) for the exact JEDEC hash and board procedure. Dated investigation entries below record evidence available at the time, not the current QR50 gate status.
+
 ## Repository state
 
 The research scripts, compressed candidate RTL/reference sources, QR50 generator, CI workflow, and local Windows/Diamond acceptance script are committed to `main`. The full 80-file NOBP candidate project ZIP is preserved in the user's Library and was inspected for the local handoff; it is not yet mirrored as a complete GitHub project archive. The exact generated QR50 RTL is retained as a 30-day GitHub Actions artifact (run 48355934805), while its generator and hashes are committed.
@@ -20,7 +22,7 @@ The source manifest and checksums are recorded in [docs/SOURCE_MANIFEST.md](SOUR
 
 ## Latest source snapshot
 
-The latest handoff archive is named:
+The original research handoff archive was named:
 
 `实验五_电子琴_SW3紧凑串行版_GPT交接.zip`
 
@@ -38,7 +40,7 @@ The archive's embedded `SOURCE_SHA256.txt` identifies:
 - ROM-case comparison RTL: `6e1d1fe51cec9beb7b9d427b834c52b58b337fcb5a7f03ee6fc7364712b620ab`
 - preserved baseline archive: `6e1d1fe51cec9beb7b9d427b834c52b58b337fcb5a7f03ee6fc7364712b620ab`
 
-## FPGA resource reality
+## Historical FPGA mapping attempts (pre-QR50)
 
 The handoff note records two earlier implementation attempts at approximately 6,254 and 6,022 LUT4, exceeding the device's 4,320 LUT4 capacity. The compact serial version and a ROM-case experiment have incomplete synthesis logs only. The captured Diamond log ends with:
 
@@ -60,13 +62,7 @@ It matches the separately supplied `实验五_电子琴_SW3八灯版_最终候�
 
 ## Next engineering milestone
 
-The next action is a local Windows acceptance run using the exact QR50 RTL artifact and the preserved candidate project copy. Use [tools/verify_qr50_on_windows.ps1](../tools/verify_qr50_on_windows.ps1), which runs the six project benches, 70 seeded RTL/oracle cases, Diamond mapping/P&R, timing, resource parsing and JEDEC hashing. The immediate hardware gates are:
-1. actual LUT4 <= 4,320 and EBR <= 10 in the fresh MRP;
-2. zero setup/hold timing errors at 12 MHz;
-3. fresh JEDEC and recorded SHA-256.
-
-If mapping fails, retain the MRP and build log, identify the measured bottleneck, and make one isolated follow-up optimization. Do not claim a fit or JEDEC based on GHDL. Do not program the board until Diamond passes.
-
+Program the verified QR50 JEDEC only if needed, record Programmer Verify, and compare original and quantized playback from the same take. The earlier common-grid image remains available as a rollback.
 
 ## Exact arithmetic-width investigation — 2026-12-09
 
@@ -99,7 +95,7 @@ Software checks: 1,000/1,000 Q16-vs-float seeded cases matched K with at most 1 
 The instruction-level VM is not GHDL. New-candidate GHDL regression, Diamond mapping/P&R, LUT4/EBR report, timing, JEDEC and physical-board listening are all **not yet done**. The eight-LED baseline remains the last board-verified build.
 
 
-## Immediate board-ready decision — 2026-12-09
+## Historical board-ready decision — 2026-12-09
 
 The user wants a physical listening result tonight. The correct engineering action is to use the recovered eight-LED stable baseline, not to continue attempting to fit the experimental compact-serial DP image.
 
@@ -117,7 +113,7 @@ The stable image's recorded evidence is:
 
 This is a common-grid SSE quantizer: 41 grid candidates from 100 to 500 ms at 10 ms spacing; score the reconstructed adjacent-onset intervals by total squared error; select the minimum, preferring the coarser grid on ties. Short lifts and zero rests are preserved according to the documented replay rule. Hold and Rest share the same grid.
 
-The above makes this the current deployable/board-ready result. It is **not** the independent Hold/Rest log-domain DP research algorithm. The compact-serial DP candidate remains blocked by a Diamond map failure and has no JEDEC; it must not be programmed.
+This was the deployable image at that checkpoint. It is **not** the independent Hold/Rest log-domain DP research algorithm. The compact-serial DP candidate remains blocked by a Diamond map failure and has no JEDEC; it must not be programmed.
 
 See [BOARD_READY_2026-12-09.md](BOARD_READY_2026-12-09.md) for the exact deployment and listening procedure. The prior flash log is historical evidence and does not imply that the user's current board has already been programmed in this session.
 
@@ -157,11 +153,11 @@ Exact tested QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985
 
 The exact source artifact is [sw3-qr50-exact-tested-rtl, run 48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). The local Windows/Diamond procedure is documented in [QR50_WINDOWS_HANDOFF.md](../tools/QR50_WINDOWS_HANDOFF.md).
 
-**Still not established:** Diamond mapping, LUT4/EBR usage, place-and-route, 12 MHz timing, JEDEC export, or physical-board listening. The eight-LED/common-grid image remains the only board-verified version.
+**Later result:** QR50 passed mapping, timing and JEDEC export. Physical-board listening remains pending.
 
 
 ## Reconstructed project source preservation — 2026-12-10
 
 The board-level Lab 5 project inputs are now preserved on `main` under `hardware/project/`. The compressed archive is stored as eight ordered Base64 parts with reconstruction and SHA-256 instructions. Its 23,908-byte reconstruction matches SHA-256 `e8d910bcd696dd14bc96613a4cb4d3798766901b19c5f5b014308316a997e6e2`. The archive contains the support RTL, five system-level benches, project/strategy, and pin constraints. The current fitter and core bench are deliberately materialized from their independently hashed candidate sources and regenerated through the QR50 pipeline.
 
-This closes the source-preservation milestone only. The full six-bench integration regression, a fresh Diamond synthesis/map/PAR run, actual LUT4/EBR report, 12 MHz timing closure, JEDEC export, and physical-board listening remain unproven for QR50. The eight-LED/common-grid baseline remains the last board-verified image.
+This entry records source preservation. For the subsequent integration, Diamond and JEDEC evidence, see the executive state above.
