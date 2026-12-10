@@ -1,4 +1,6 @@
-# Validation record
+# Historical validation record: compact-serial and banked-EBR candidates
+
+> 本文是 M5 之前的实验日志，不是当前验收状态。当前算法、仿真、构建与实板结果见 [SW3-M5 技术说明](SW3_M5.md)。
 
 Maintenance rerun on 2026-12-09: the extracted floating-point oracle and fixed-point reference were executed again and reproduced the outputs below. GHDL is not installed in this maintenance environment, so the RTL regression has not been freshly rerun here; the GHDL claims below refer to captured logs from the handoff package.
 
