@@ -1,6 +1,20 @@
-# Project status — 2026-12-10
+# 项目状态与研究沿革
 
-## Executive state
+## 当前基线：SW3-M5（2026-12-10）
+
+M5 使用相邻起音间隔的共享档位，已通过核心／回放仿真、目标器件构建及维护者的实板验收。详见 [M5 技术说明](SW3_M5.md)。公开仓库以下代码与记录主要用于回看研究过程；完整 M5 工程与 JEDEC 由私有交付档案维护。
+
+| 阶段 | 解了什么问题 | 留下了什么 |
+| --- | --- | --- |
+| 八灯 / 共同网格 | 先把录音、回放和量化跑上板 | 历史实板基线；固定网格不适合所有手弹节奏 |
+| 紧凑串行、分银行 EBR | 在小 FPGA 上压存储和运算 | 定点验证、资源审计和早期超面积记录 |
+| QR50 | 分别拟合按住／空档，压窄算术通路使算法能布线 | 通过仿真和 Diamond；谨慎取档时可能不改整段 |
+| H1 | 让更多手弹节奏得到修正 | 局部平滑，但不保证相同拍子落到同一档 |
+| M5 | 直接对听感更相关的起音间隔取共享档位 | 通过实板验收；混合时值重叠时仍可能误分 |
+
+以下为 QR50 及更早阶段的历史工况，过去的“仍待上板”不指 M5。
+
+## QR50 阶段状态（历史）
 
 | Layer | Current state | What the evidence does and does not establish |
 |---|---|---|
@@ -14,13 +28,13 @@
  
 See [QR50 acceptance](QR50_ACCEPTANCE_2026-12-10.md) for the exact JEDEC hash and board procedure. Dated investigation entries below record evidence available at the time, not the current QR50 gate status.
 
-## Repository state
+## 公开仓库的历史研究材料
 
 The research scripts, compressed candidate RTL/reference sources, QR50 generator, CI workflow, and local Windows/Diamond acceptance script are committed to `main`. The full 80-file NOBP candidate project ZIP is preserved in the user's Library and was inspected for the local handoff; it is not yet mirrored as a complete GitHub project archive. The exact generated QR50 RTL is retained as a 30-day GitHub Actions artifact (run 48355934805), while its generator and hashes are committed.
 
 The source manifest and checksums are recorded in [docs/SOURCE_MANIFEST.md](SOURCE_MANIFEST.md). Do not mark source preservation complete until a fresh GitHub fetch can reconstruct and checksum the archive.
 
-## Latest source snapshot
+## 紧凑串行版交接快照（历史）
 
 The original research handoff archive was named:
 
@@ -48,7 +62,7 @@ The handoff note records two earlier implementation attempts at approximately 6,
 
 This is a failed mapping result, not a successful build. There is no evidence yet for compact-serial LUT4/FF/EBR usage after successful mapping, 12 MHz setup/hold closure, or a new JEDEC.
 
-## Known-good rollback point
+## 八灯共同网格旧基线（历史）
 
 The preserved archive is:
 
@@ -58,11 +72,11 @@ Its SHA-256 is:
 
 `6e1d1fe51cec9beb7b9d427b834c52b58b337fcb5a7f03ee6fc7364712b620ab`
 
-It matches the separately supplied `实验五_电子琴_SW3八灯版_最终候选.zip` byte-for-byte. This is the last version recorded as programmed and Verify-passed on the LCMXO2-4000HC. It uses the earlier common-grid SW3 method, not the non-uniform DP method.
+It matches the separately supplied `实验五_电子琴_SW3八灯版_最终候选.zip` byte-for-byte. At that stage, this was the version recorded as programmed and Verify-passed on the LCMXO2-4000HC. It uses the earlier common-grid SW3 method, not the non-uniform DP method.
 
-## Next engineering milestone
+## QR50 当时的下一步（历史）
 
-Program the verified QR50 JEDEC only if needed, record Programmer Verify, and compare original and quantized playback from the same take. The earlier common-grid image remains available as a rollback.
+当时的计划是对 QR50 做实体板 A/B；不应将后续 M5 的实板验收用于证明 QR50 已上板验证。
 
 ## Exact arithmetic-width investigation — 2026-12-09
 
