@@ -1,8 +1,6 @@
-# Rhythm Quantization Lab｜让 FPGA 听出你想弹的节奏
+# 节奏量化实验｜让 FPGA 听出你想弹的节奏
 
 把一段手弹旋律录下来，再在 FPGA 上回放：**该一样长的拍子变齐，故意弹出的长短和停顿留下。** 这是 Lab 5 电子琴的 SW3 功能，运行在 12 MHz 的 Lattice MachXO2 上。最终版本 **SW3-M5** 已完成实板烧录和听感验收。
-
-> FPGA rhythm quantization that learns shared timing levels from a recorded take instead of snapping every note to a fixed grid.
 
 ## 1. 为什么不能把所有音都对齐到同一张网格？
 
@@ -37,5 +35,5 @@ SW3 从**这次录音本身**找档位，而不是先假设 BPM。它把按住�
 
 - [M5 技术说明](docs/SW3_M5.md)：现行实现、完整证据层级和适用边界。最终工程及 JEDEC 在私有交付档案维护，本公开仓库不是它的烧录入口。
 - [项目状态与研究沿革](docs/PROJECT_STATUS.md)：从固定网格到 QR50，再到共享起音档位。旧实验没有删除。
-- [QR50 构建记录](docs/QR50_ACCEPTANCE_2026-12-10.md) · [更早的仿真验证](docs/VALIDATION.md)：历史证据，不与 M5 混用。
+- [QR50 构建记录（英文原档）](docs/QR50_ACCEPTANCE_2026-12-10.md) · [更早的仿真实验（英文原档）](docs/VALIDATION.md)：历史证据，不与 M5 混用。
 - [研究代码](research/) · [历史候选 RTL](hardware/candidates/)：公开脚本、定点数值验证与资源缩减实验。
