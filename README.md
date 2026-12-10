@@ -2,29 +2,16 @@
 
 A research and engineering project on turning recorded piano performances into cleaner rhythmic playback on a small FPGA.
 
-## Immediate result: a board-ready SW3 build
+## Current acceptance image: QR50
 
-**For the physical-board demo, use the eight-LED stable baseline.** It is the only version in the recovered handoff with a prebuilt JEDEC, successful Diamond timing/build evidence, and a recorded board FLASH Erase/Program/Verify pass.
+The non-uniform Hold/Rest QR50 image passed core and system GHDL tests, 70 seeded RTL/oracle comparisons, and Lattice Diamond at 12 MHz (3736/4320 LUT4, 10/10 EBR, zero setup/hold errors). The exported JEDEC is checksum-verified. **Physical playback is not yet verified.**
 
-- Target: LCMXO2-4000HC-4MG132C at 12 MHz.
-- Algorithm: search 41 common grid periods (100–500 ms, 10 ms step), choose the period minimizing total squared adjacent-onset interval error.
-- Resource use: 2,270 LUT4, 879 registers, 1,138 SLICE, 4 EBR.
-- Timing: 0 setup / 0 hold errors; tool-estimated maximum frequency 18.112 MHz.
-- Recorded regression: six GHDL testbench groups and 62 independent SSE oracle cases PASS.
-- JEDEC SHA-256: 367fbc1ce5e75924f7534f09bbcf94b040989ff71dbac3472198238093319050.
-
-Deployment and same-take listening instructions: [Board-ready result](docs/BOARD_READY_2026-12-09.md).
-
-## Research candidate: non-uniform Hold/Rest DP
-
-The research direction is more general: independently cluster positive Hold and Rest durations in the log domain, select K using an elbow score and conservative natural-gap test, preserve zero Rest, and pass data through unchanged when no reliable partition is supported.
-
-The mathematical oracle, fixed-point experiments, and compact-serial RTL work are preserved in the repository. The first compact-serial mapping attempt failed with a 6,022 LUT4 result, above the 4,320 limit. A later banked-EBR/QR50 candidate has passed its current GHDL gates, but **has not yet had a fresh Diamond map**. No deployable JEDEC exists for the non-uniform DP candidate, and it must not be programmed. The DP research result must not be confused with the common-grid baseline currently suitable for the board.
+Start with [QR50 acceptance and same-take listening](docs/QR50_ACCEPTANCE_2026-12-10.md). The [eight-LED common-grid build](docs/BOARD_READY_2026-12-09.md) remains the historical board-verified fallback, not the non-uniform version.
 
 ## Repository map
 
 - research/ — algorithm report, floating-point oracle, fixed-point experiments, resource audits.
-- docs/BOARD_READY_2026-12-09.md — immediate deployment decision and listening procedure.
+- docs/BOARD_READY_2026-12-09.md — historical eight-LED fallback and listening procedure.
 - docs/PROJECT_STATUS.md — evidence-based status of each research and engineering layer.
 - docs/VALIDATION.md — validation record and limitations.
 - hardware/candidates/ — preserved backpointer-free research candidate sources.
@@ -52,9 +39,7 @@ A new non-uniform Q16 candidate has now been generated. It keeps the exact DP mi
 
 The latest hardware experiment changes only how the Q16 interval term floor(S*S/n) is calculated. With S=q*n+r, it uses the exact identity:
 
-[
-leftlfloor S^2/nightfloor=q(S+r)+leftlfloor r^2/nightfloor.
-]
+`floor(S²/n) = q(S+r) + floor(r²/n)`.
 
 This preserves the Q16 objective bit-for-bit while narrowing the shared datapath to 50 bits, the serial multiplier operand to 20 bits, and the restoring-divider windows to 26 and 12 cycles.
 
@@ -67,4 +52,4 @@ CI run [48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions
 
 The maximum observed random-recording latency was 6,209,238 clocks (about 0.5174 s at 12 MHz). This is a simulation result, not a Diamond timing report.
 
-Exact tested QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2. Download the exact source from [Actions artifact 16312227288](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). The next gate is the local Windows/Diamond run described in [QR50 Windows handoff](tools/QR50_WINDOWS_HANDOFF.md). Until LUT4/EBR fit, 12 MHz timing, and a fresh JEDEC are verified, this remains an experimental candidate and the eight-LED baseline remains the only board-verified image.
+Exact tested QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2. Download the exact source from [Actions artifact 16312227288](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). The completed Diamond result and physical acceptance steps are indexed in [QR50 acceptance](docs/QR50_ACCEPTANCE_2026-12-10.md).
