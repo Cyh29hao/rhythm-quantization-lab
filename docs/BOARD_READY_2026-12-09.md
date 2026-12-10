@@ -1,6 +1,8 @@
-# Tonight's board-ready result — 2026-12-09
+# Eight-LED common-grid fallback — 2026-12-09
 
-## Decision
+**Historical fallback.** For the newer, checksum-verified non-uniform model, use [QR50 acceptance](QR50_ACCEPTANCE_2026-12-10.md). QR50 still awaits physical listening.
+
+## Original decision (2026-12-09)
 
 For the immediate physical-board demo, use the **SW3 eight-LED stable baseline**. Do not program the compact-serial non-uniform DP experiment.
 
