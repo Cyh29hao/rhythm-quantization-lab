@@ -1,55 +1,41 @@
-# Rhythm Quantization Lab
+# Rhythm Quantization Lab｜让 FPGA 听出你想弹的节奏
 
-A research and engineering project on turning recorded piano performances into cleaner rhythmic playback on a small FPGA.
+把一段手弹旋律录下来，再在 FPGA 上回放：**该一样长的拍子变齐，故意弹出的长短和停顿留下。** 这是 Lab 5 电子琴的 SW3 功能，运行在 12 MHz 的 Lattice MachXO2 上。最终版本 **SW3-M5** 已完成实板烧录和听感验收。
 
-## Current acceptance image: QR50
+> FPGA rhythm quantization that learns shared timing levels from a recorded take instead of snapping every note to a fixed grid.
 
-The non-uniform Hold/Rest QR50 image passed core and system GHDL tests, 70 seeded RTL/oracle comparisons, and Lattice Diamond at 12 MHz (3736/4320 LUT4, 10/10 EBR, zero setup/hold errors). The exported JEDEC is checksum-verified. **Physical playback is not yet verified.**
+## 1. 为什么不能把所有音都对齐到同一张网格？
 
-Start with [QR50 acceptance and same-take listening](docs/QR50_ACCEPTANCE_2026-12-10.md). The [eight-LED common-grid build](docs/BOARD_READY_2026-12-09.md) remains the historical board-verified fallback, not the non-uniform version.
+人弹同一个拍子，手可能早一点、晚一点。但拍子一长一短，也可能是故意的。**难点不在于怎么把时间取整，而在于判断哪些差异该消掉、哪些是节奏本身。**
 
-## Repository map
+下面是 M5 的两组整机仿真结果。数字是相邻两次起音之间的时间（毫秒），不是按键按住的时间。
 
-- research/ — algorithm report, floating-point oracle, fixed-point experiments, resource audits.
-- docs/BOARD_READY_2026-12-09.md — historical eight-LED fallback and listening procedure.
-- docs/PROJECT_STATUS.md — evidence-based status of each research and engineering layer.
-- docs/VALIDATION.md — validation record and limitations.
-- hardware/candidates/ — preserved backpointer-free research candidate sources.
+| 弹奏意图 | 原回放 | 打开 SW3 |
+| --- | --- | --- |
+| 等拍弹得不匀，中间停一下 | 176, 223, 191, **843**, 230, 198, 183 | 194, 194, 194, **843**, 194, 194, 194 |
+| 有意弹成长短交错 | 303, 207, 182, 287, 319, 192, 284, 212 | 298, 198, 198, 298, 298, 198, 298, 198 |
 
-## Engineering rule
+第一行只收平等拍，不填掉停顿；第二行收成两档，不改变长短出现的顺序。
 
-Keep the known-good image separate from experimental RTL. Distinguish mathematical/software validation, RTL simulation, synthesis/mapping, timing closure, JEDEC export, and physical-board acceptance. Never claim a simulation pass proves the design fits or works on the board.
+## 2. 它怎么知道该分几档？
 
+SW3 从**这次录音本身**找档位，而不是先假设 BPM。它把按住时间和接下来的空档相加，形成起音间隔，再用 Q16 对数域的分组算法判断该用一档还是多档。能可靠分开的各用一个代表时值；分不开、又不像刻意变速时，尝试收成一个共享时值。离得太远的单个音可以不动，不必整段放弃修正。
 
-## 2026-12-09 update: backpointer-free candidate
+最后按原音序回填，把时间改动分回按住和空档。音高不变，也不凭空插入原本没有的空档。[看算法、边界和研究取舍 →](docs/SW3_M5.md)
 
-A new non-uniform Q16 candidate has now been generated. It keeps the exact DP minimum-SSE calculation, removes the 4 x 64 backpointer table, uses the K-1 largest conservative gap lower bounds as candidate boundaries, and accepts only when candidate SSE exactly equals the DP minimum and the natural-gap test passes. Equal-SSE partitions use the existential policy recorded in D-014.
+## 3. 怎么知道它真的跑到了板上？
 
-- Generated microcode: 981 instructions x 18 bits.
-- Scratch allocation: 741 / 768 words, planned for three EBRs.
-- Planned EBR budget: 3 scratch + 2 program ROM + 1 lookup + 2 timing + 2 take-memory = 10 EBR.
-- Q16/float reference: 1,000 seeded cases, exact K agreement, maximum output delta 1 ms.
-- Instruction-level VM: directed, equal-SSE tie, 64-note/30-second, short-capture and 120 random cases passed with zero Hold/Rest mismatches.
-- Banked-EBR candidate core GHDL and 70/70 seeded RTL/oracle recordings passed. [Run 48340151526](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48340151526). The exact tested RTL SHA-256 is 562bcae48eff048abc64da8c730efdaf316e096c7df40aeca2b2b5acd817ded7. Diamond mapping and board acceptance remain pending.
+| 验证层级 | M5 结果 |
+| --- | --- |
+| GHDL | 666 个核心向量、5 项集成测试通过；另对两例从模拟按键一路核对到蜂鸣器数字输出 |
+| Diamond 3.14 | LCMXO2-4000HC-4MG132C：3736/4320 LUT4、10/10 EBR，12 MHz 无 setup/hold 违规 |
+| 实板 | 已烧录，项目维护者确认回放效果通过验收；不是用仿真代替听感 |
 
-**Not yet accepted for hardware:** the new candidate still needs the full six-bench Windows GHDL integration run, successful Diamond mapping/P&R with LUT4 <= 4,320 and EBR <= 10, zero timing errors, a fresh JEDEC, and physical-board programming/listening. Until then, the eight-LED baseline remains the only board-verified image.
+实板通过也不意味着任何弹法都能判准。长短拍混得很近、手误又很大时，单看起音时间可能分不清。[看已测什么、没测什么 →](docs/SW3_M5.md#验证与边界)
 
+## 4. 从哪里继续读？
 
-## 2026-12-10 update: QR50 exact-arithmetic candidate
-
-The latest hardware experiment changes only how the Q16 interval term floor(S*S/n) is calculated. With S=q*n+r, it uses the exact identity:
-
-`floor(S²/n) = q(S+r) + floor(r²/n)`.
-
-This preserves the Q16 objective bit-for-bit while narrowing the shared datapath to 50 bits, the serial multiplier operand to 20 bits, and the restoring-divider windows to 26 and 12 cycles.
-
-CI run [48355934805](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805) passed:
-- 1,000,000 exact identity checks and 1,000,000 bit-serial arithmetic-model checks;
-- Q16 reference comparison: 1,000/1,000 K matches, maximum output delta 1 ms;
-- generated 975 microcode words and 735/768 scratch words;
-- core GHDL testbench;
-- 70/70 seeded GHDL/floating-oracle recordings.
-
-The maximum observed random-recording latency was 6,209,238 clocks (about 0.5174 s at 12 MHz). This is a simulation result, not a Diamond timing report.
-
-Exact tested QR50 RTL SHA-256: 25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2. Download the exact source from [Actions artifact 16312227288](https://github.com/Cyh29hao/rhythm-quantization-lab/actions/runs/48355934805/artifacts/16312227288). The completed Diamond result and physical acceptance steps are indexed in [QR50 acceptance](docs/QR50_ACCEPTANCE_2026-12-10.md).
+- [M5 技术说明](docs/SW3_M5.md)：现行实现、完整证据层级和适用边界。最终工程及 JEDEC 在私有交付档案维护，本公开仓库不是它的烧录入口。
+- [项目状态与研究沿革](docs/PROJECT_STATUS.md)：从固定网格到 QR50，再到共享起音档位。旧实验没有删除。
+- [QR50 构建记录](docs/QR50_ACCEPTANCE_2026-12-10.md) · [更早的仿真验证](docs/VALIDATION.md)：历史证据，不与 M5 混用。
+- [研究代码](research/) · [历史候选 RTL](hardware/candidates/)：公开脚本、定点数值验证与资源缩减实验。
