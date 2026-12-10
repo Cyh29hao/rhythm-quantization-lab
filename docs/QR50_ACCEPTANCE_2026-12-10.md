@@ -1,6 +1,6 @@
 # QR50 non-uniform rhythm quantization: board acceptance
 
-**Status (2026-12-10): simulation and target-device build passed; physical-board acceptance is pending.** QR50 is the image to evaluate for non-uniform quantization. The [eight-LED common-grid image](BOARD_READY_2026-12-09.md) remains the prior board-verified fallback.
+**Historical QR50 build record.** Simulation and target-device build passed; no physical-board acceptance is recorded for this specific image. [SW3-M5](SW3_M5.md) is the later board-accepted baseline. The [eight-LED common-grid image](BOARD_READY_2026-12-09.md) is an older board-verified baseline.
 
 ## What QR50 does
 
@@ -23,7 +23,7 @@ Delivered JEDEC SHA-256: `09b9f2761130ceb3d1041f0ca744c6a21b3df7c2742afbb5b19f69
 
 The binary and detailed build evidence are kept with the owner's acceptance package and are not distributed by this public repository. Use the JEDEC matching the hash above. A separate build with a failed upload is not the source of this package.
 
-## Physical acceptance
+## QR50 procedure retained for historical reference
 
 1. Extract the delivered package and open `READ_FIRST.zh.txt`. If this exact image is already on the target board, skip programming. Otherwise run the included `prepare.cmd` and perform one FLASH Erase/Program/Verify operation in Diamond Programmer. No rebuild is needed.
 2. With SW1 ON, record a 5–8-note take with KEY2, including repeated short and long durations and some rests; press KEY2 again to finish.
