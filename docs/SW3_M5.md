@@ -26,4 +26,4 @@
 
 ## 工程与维护
 
-公开仓库保留研究脚本、前代候选和历史证据；M5 的确切 VHDL、仿真输入、构建约束、日志与唯一验收 JEDEC 保存在项目的私有交付档案。不要用公开仓库的历史 QR50 生成器声称重现 M5。新候选应独立留档，先回归等拍、混合长短、停顿、变速、尾音与原始回放，再核查器件资源／时序，最后用同一段录音切换 SW3 做听感 A/B；保留已验收的 M5 供回退。
+公开仓库保留研究脚本、前代候选和历史证据；M5 的确切 VHDL、仿真输入、构建约束、日志与唯一验收 JEDEC 已归档于[构建仓库的 M5 验收包](https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/deliverables/SW3-M5-board-accepted.zip)，使用方法见 [M5 中文维护手册](https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/docs/SW3_M5_BASELINE.md)。不要用公开仓库的历史 QR50 生成器声称重现 M5。新候选应独立留档，先回归等拍、混合长短、停顿、变速、尾音与原始回放，再核查器件资源／时序，最后用同一段录音切换 SW3 做听感 A/B；保留已验收的 M5 供回退。
