@@ -33,7 +33,8 @@ SW3 从**这次录音本身**找档位，而不是先假设 BPM。它把按住�
 
 ## 4. 从哪里继续读？
 
-- [M5 技术说明](docs/SW3_M5.md)：现行实现、完整证据层级和适用边界。最终工程及 JEDEC 在私有交付档案维护，本公开仓库不是它的烧录入口。
+- [M5 技术说明](docs/SW3_M5.md)：现行实现、完整证据层级和适用边界。最终工程及 JEDEC 的公开验收存档在 [构建仓库](https://github.com/Cyh29hao/rhythm-quantization-build)，本研究仓库不是烧录入口。
 - [项目状态与研究沿革](docs/PROJECT_STATUS.md)：从固定网格到 QR50，再到共享起音档位。旧实验没有删除。
 - [QR50 构建记录（英文原档）](docs/QR50_ACCEPTANCE_2026-12-10.md) · [更早的仿真实验（英文原档）](docs/VALIDATION.md)：历史证据，不与 M5 混用。
+- **[M5 实板验收工程、固件与维护入口](https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/docs/SW3_M5_BASELINE.md)**：只需恢复已验收版本时，从这里核对交付包与校验值；旧 QR50 工作流不是 M5 的重建方式。
 - [研究代码](research/) · [历史候选 RTL](hardware/candidates/)：公开脚本、定点数值验证与资源缩减实验。
